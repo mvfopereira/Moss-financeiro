@@ -124,7 +124,11 @@ const RESERVES=[
  {name:'Pagamento Isabela — bebidas Coca · dezembro',amount:58.02},
  {name:'Reserva de emergência',amount:0}
 ];
-const CARD_SETTLEMENTS=[{date:'2026-11-03',amount:3761.71,card:'Nubank - Mel',account:'Carteira',desc:'Quitação de fatura Nubank Mel (31/10/2026)'}];
+const CARD_SETTLEMENTS=[
+ {date:'2026-11-03',amount:3761.71,card:'Nubank - Mel',account:'Carteira',desc:'Quitação de fatura Nubank Mel (31/10/2026)'},
+ {date:'2026-11-29',statementMonth:'2026-11',amount:206.87,card:'Santander - Cartão De Crédito',account:'Carteira',desc:'Pagamento de fatura Santander'},
+ {date:'2026-11-29',statementMonth:'2026-11',amount:200,card:'Nubank - Mel',account:'Carteira',desc:'Pagamento parcial de fatura Nubank Mel'}
+];
 /* Compromissos são somente parcelas de crédito Nubank ou Santander do mês vigente.
    Contas de origem permanecem distintas no histórico, mesmo com Carteira consolidada. */
 /* Referências dos aplicativos em 07/11/2026; sem alterar despesas individuais. */
@@ -139,8 +143,11 @@ function monthlyObligations(todayISO){
  const usingReference=monthKey===CARD_REFERENCE.month;
  const offsetN=usingReference?Math.round((CARD_REFERENCE.nubank-CARD_REFERENCE.ledgerNubank)*100)/100:0;
  const offsetS=usingReference?Math.round((CARD_REFERENCE.santander-CARD_REFERENCE.ledgerSantander)*100)/100:0;
- const credit=Math.round((ledgerCredit+offsetN+offsetS)*100)/100;
- return {cards,planned,credit,other:amount(planned),ledgerCredit,usingReference,offsetN,offsetS,nubank:Math.round((nubank+offsetN)*100)/100,santander:Math.round((santander+offsetS)*100)/100};
+ const payments=CARD_SETTLEMENTS.filter(r=>r.statementMonth===monthKey&&r.date<=todayISO);
+ const paid=card=>payments.filter(r=>r.card===card).reduce((total,r)=>total+Math.round(r.amount*100),0);
+ const nubankDue=Math.max(0,Math.round((nubank+offsetN)*100)-paid('Nubank - Mel'));
+ const santanderDue=Math.max(0,Math.round((santander+offsetS)*100)-paid('Santander - Cartão De Crédito'));
+ return {cards,planned,payments,credit:(nubankDue+santanderDue)/100,other:amount(planned),ledgerCredit,usingReference,offsetN,offsetS,nubank:nubankDue/100,santander:santanderDue/100};
 }
 function commitmentNow(todayISO){return monthlyObligations(todayISO).credit}
 function positionNow(){
@@ -181,7 +188,8 @@ function setTheme(theme){let dark=theme==='dark';document.body.classList.toggle(
 function render(resetPage=false){if(resetPage)page=0;filtered=DATA.filter(r=>matches(r));const inc=sum(filtered.filter(r=>r.value>0)),out=-sum(filtered.filter(r=>r.value<0)),balance=inc-out,rate=inc?balance/inc*100:NaN;const selectedMonth=$('month').value,mLabel=selectedMonth==='all'?'Ano inteiro':months[+selectedMonth-1];$('income').textContent=brPositive(inc);$('expenses').textContent=brPositive(out);$('balance').textContent=brMoney(balance);$('saving').textContent=brPct(rate);$('saving-bar').style.width=(Number.isFinite(rate)?Math.max(0,Math.min(100,rate)):0)+'%';$('saving-note').textContent=!Number.isFinite(rate)?'Sem receitas no filtro':(rate<0?'Despesas acima das receitas':'Parcela da receita preservada');$('income-note').textContent=`${filtered.filter(r=>r.value>0).length} entradas encontradas`;$('expense-note').textContent=`${filtered.filter(r=>r.value<0).length} saídas encontradas`;$('balance-note').textContent=balance<0?'Despesas superam receitas':'Receitas menos despesas';const position=positionNow();$('account-balance').textContent=brMoney(position.accounts);$('commitments').textContent=brMoney(position.commitments);$('planned-commitments').textContent=brMoney(position.plannedCommitments);renderObligationBreakdown(position.obligations);renderExpectedIncomeDetails(position);renderReserves(position.reserved);$('available').textContent=brMoney(position.free);$('projected-available').textContent=brMoney(position.projectedFree);$('projection-warning').textContent=position.overdueIncome>0?'Receitas com data passada ainda pendentes: '+brPositive(position.overdueIncome)+' — fora da projeção.':'Projeção sujeita à confirmação dos recebimentos.';$('card-reconciliation').textContent=position.obligations.usingReference?'Conciliação Nubank pendente: R$ 64,56 entre lançamentos e aplicativo. Conferir depois.':'Cartões calculados pelos lançamentos deste mês.';$('position-note').textContent='Saldo calculado até '+positionDate(position.latestDate)+' · base '+REFERENCE.asOf;$('goals-period').textContent=`${mLabel} / ${$('year').value}`;$('record-count').textContent=`${DATA.length} registros incorporados · ${filtered.length} no filtro`;$('clear').style.display=$('search').value?'block':'none';setupMetrics(inc,out,balance,rate);renderEvolution();renderGoals();renderCategories();renderTable();renderComposition();renderInsights()}
 function renderObligationBreakdown(obligations){
  const make=items=>items.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.value-b.value).map(r=>'<div class="obligation-item"><div><b>'+safe(r.desc||r.sub||'Despesa sem descrição')+'</b><small>'+positionDate(r.date)+' · '+safe(r.account||'Conta não informada')+(r.pay?' · '+safe(r.pay):' · Pagamento a definir')+'</small></div><strong>'+brPositive(-r.value)+'</strong></div>').join('')||'<p class="empty">Nenhum compromisso pendente neste mês.</p>';
- $('credit-breakdown').innerHTML=make(obligations.cards)+(obligations.usingReference?'<div class="obligation-item"><div><b>Ajuste provisório de conciliação</b><small>Nubank '+brMoney(obligations.offsetN)+' · Santander '+brMoney(obligations.offsetS)+' · conferir compras</small></div><strong>'+brMoney(Math.round((obligations.offsetN+obligations.offsetS)*100)/100)+'</strong></div>':'');$('planned-breakdown').innerHTML=make(obligations.planned);
+ const payments=obligations.payments.map(r=>'<div class="obligation-item"><div><b>'+safe(r.desc)+'</b><small>'+positionDate(r.date)+' · '+safe(r.account)+'</small></div><strong>− '+brPositive(r.amount)+'</strong></div>').join('');
+ $('credit-breakdown').innerHTML=make(obligations.cards)+(obligations.usingReference?'<div class="obligation-item"><div><b>Ajuste provisório de conciliação</b><small>Nubank '+brMoney(obligations.offsetN)+' · Santander '+brMoney(obligations.offsetS)+' · conferir compras</small></div><strong>'+brMoney(Math.round((obligations.offsetN+obligations.offsetS)*100)/100)+'</strong></div>':'')+payments;$('planned-breakdown').innerHTML=make(obligations.planned);
 }
 function renderReserves(total){
  $('reserve').textContent=brMoney(total);
@@ -219,8 +227,8 @@ function setupTooltips(){
  document.querySelectorAll('[data-help]').forEach(el=>attachTip(el,()=>{
  const p=positionNow();
  const explain={
-  accounts:tipHtml('Saldo em contas · movimentações confirmadas',[['Saldo informado em '+REFERENCE.asOf,brPositive(REFERENCE.accounts)],['Recebimentos após a referência','+ '+brPositive(p.inflow)],['Pagamentos diretos','− '+brPositive(p.purchasesOut)],['Faturas quitadas','− '+brPositive(p.settlementsOut)],['Saldo calculado',brPositive(p.accounts)],['Pagamentos de fatura',String(p.settled.length)],['Outras movimentações',String(p.cleared.length)]],'Carteira única para fins de saldo; contas de origem preservadas. A quitação da fatura Nubank de R$ 3.761,71 reduz a Carteira, mas não entra novamente como despesa de consumo. Saldo de referência ainda precisa de conciliação bancária.'),
-  commitments:tipHtml('Cartões pendentes',[['Nubank',brPositive(p.obligations.nubank)],['Santander',brPositive(p.obligations.santander)],['Total',brPositive(p.commitments)]],'Referências de aplicativos em novembro com ajuste de conciliação separado. Novas compras pendentes aumentam a fatura; nenhum lançamento individual foi modificado.'),
+  accounts:tipHtml('Saldo em contas · movimentações confirmadas',[['Saldo informado em '+REFERENCE.asOf,brPositive(REFERENCE.accounts)],['Recebimentos após a referência','+ '+brPositive(p.inflow)],['Pagamentos diretos','− '+brPositive(p.purchasesOut)],['Pagamentos de fatura','− '+brPositive(p.settlementsOut)],['Saldo calculado',brPositive(p.accounts)],['Quantidade de pagamentos de fatura',String(p.settled.length)],['Outras movimentações',String(p.cleared.length)]],'Carteira única para fins de saldo; contas de origem preservadas. Pagamentos de fatura reduzem a Carteira. As compras já compõem as despesas do período. Saldo de referência ainda precisa de conciliação bancária.'),
+  commitments:tipHtml('Cartões pendentes',[['Nubank',brPositive(p.obligations.nubank)],['Santander',brPositive(p.obligations.santander)],['Total',brPositive(p.commitments)]],'O saldo por cartão considera compras pendentes, ajustes de conciliação e pagamentos da fatura do mês.'),
   planned:tipHtml('Contas e pagamentos previstos',[['A pagar no mês',brPositive(p.plannedCommitments)],['Lançamentos',String(p.obligations.planned.length)]],'Demais despesas pendentes do mês: Pix, débito e pagamentos programados, inclusive com forma de pagamento não definida.'),
   free:tipHtml('Disponível após compromissos',[['Saldo em contas',brPositive(p.accounts)],['Cartões pendentes','− '+brPositive(p.commitments)],['Contas previstas','− '+brPositive(p.plannedCommitments)],['Total reservado','− '+brPositive(p.reserved)],['Livre calculado',brMoney(p.free)]],'Carteira consolidada menos cartões pendentes, demais despesas previstas no mês e total reservado. O saldo inicial ainda depende de conciliação.'),
   expected:tipHtml('Receitas previstas no mês',[['A entrar a partir de hoje',brPositive(p.expectedIncome)],['Datas já passadas ainda pendentes',brPositive(p.overdueIncome)]],'Previsões não são saldo bancário até serem recebidas.'),
