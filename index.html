@@ -188,8 +188,8 @@ const sum=rows=>rows.reduce((t,r)=>t+r.value,0);
 const actual=(r)=>['paga','pago','recebido','recebida'].includes(N(r.status));
 /* Carteira consolidada: manter as contas de origem como metadados para auditoria. 
    Quitações de faturas reduzem a Carteira, sem duplicar gastos nas categorias. */
-/* Conciliação inicial em 04/12/2026: ajuste de −R$ 403,48 para alinhar a carteira ao saldo real consolidado informado (R$ 5.807,16). Base original em 31/10/2026: R$ 3.295,53; base ajustada: R$ 2.892,05. Origem histórica da diferença ainda não identificada. */
-let REFERENCE={accounts:2892.05,asOf:'31/10/2026',originalAccounts:3295.53,reconciliationAdjustment:-403.48,reconciledOn:'04/12/2026',reconciledBalance:5807.16};
+/* Saldo de referência em 31/10/2026; conciliação da diferença histórica ainda pendente de comprovação. */
+let REFERENCE={accounts:3295.53,asOf:'31/10/2026'};
 const RESERVES=[
  {name:'Férias · orçamento de dezembro',amount:1654.91},
  {name:'Pagamento Isabela — bebidas Coca · dezembro',amount:58.02},
@@ -357,7 +357,7 @@ function setupTooltips(){
  document.querySelectorAll('[data-help]').forEach(el=>attachTip(el,()=>{
  const p=positionNow();
  const explain={
-  accounts:tipHtml('Saldo em contas · movimentações confirmadas',[['Saldo original em '+REFERENCE.asOf,brPositive(REFERENCE.originalAccounts)],['Ajuste de conciliação inicial','− '+brPositive(Math.abs(REFERENCE.reconciliationAdjustment))],['Saldo de abertura ajustado',brPositive(REFERENCE.accounts)],['Recebimentos após a referência','+ '+brPositive(p.inflow)],['Pagamentos diretos','− '+brPositive(p.purchasesOut)],['Pagamentos de fatura','− '+brPositive(p.settlementsOut)],['Saldo calculado',brPositive(p.accounts)],['Saldo real conciliado em '+REFERENCE.reconciledOn,brPositive(REFERENCE.reconciledBalance)],['Quantidade de pagamentos de fatura',String(p.settled.length)],['Outras movimentações',String(p.cleared.length)]],'Ajuste de abertura aplicado em 04/12/2026 para alinhar o saldo consolidado informado. A diferença histórica de R$ 403,48 foi transferida para a conciliação inicial; sua origem ainda não foi identificada. Carteira única para fins de saldo; contas de origem preservadas.'),
+  accounts:tipHtml('Saldo em contas · movimentações confirmadas',[['Saldo de referência em '+REFERENCE.asOf,brPositive(REFERENCE.accounts)],['Recebimentos após a referência','+ '+brPositive(p.inflow)],['Pagamentos diretos','− '+brPositive(p.purchasesOut)],['Pagamentos de fatura','− '+brPositive(p.settlementsOut)],['Saldo calculado',brPositive(p.accounts)],['Quantidade de pagamentos de fatura',String(p.settled.length)],['Outras movimentações',String(p.cleared.length)]],'Carteira única para fins de saldo; contas de origem preservadas. A conciliação entre o saldo calculado e os saldos reais informados ainda precisa ser comprovada com extratos na mesma data de corte.'),
   commitments:tipHtml('Cartões pendentes',[['Nubank',brPositive(p.obligations.nubank)],['Santander',brPositive(p.obligations.santander)],['Total',brPositive(p.commitments)]],'O saldo por cartão considera compras pendentes, ajustes de conciliação e pagamentos da fatura do mês.'),
   planned:tipHtml('Contas e pagamentos previstos',[['A pagar no mês',brPositive(p.plannedCommitments)],['Lançamentos',String(p.obligations.planned.length)]],'Demais despesas pendentes do mês: Pix, débito e pagamentos programados, inclusive com forma de pagamento não definida.'),
   free:tipHtml('Disponível após compromissos',[['Saldo em contas',brPositive(p.accounts)],['Cartões pendentes','− '+brPositive(p.commitments)],['Contas previstas','− '+brPositive(p.plannedCommitments)],['Total reservado','− '+brPositive(p.reserved)],['Livre calculado',brMoney(p.free)]],'Carteira consolidada menos cartões pendentes, demais despesas previstas no mês e total reservado. O saldo inicial ainda depende de conciliação.'),
