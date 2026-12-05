@@ -204,6 +204,14 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 .section-collapsed .section-collapse-toggle{color:#fff!important;background:#ffffff20!important;border-color:#ffffff75!important;box-shadow:none}
 .section-collapsed .heading-icon{color:#e5f2e9!important}
 @media(max-width:600px){.section-collapse-toggle{width:28px;height:28px;flex-basis:28px}.panel.section-collapsed,.credit-tracker.section-collapsed{padding:10px 12px!important}}
+/* Controle mestre de expansão/recolhimento junto ao seletor de tema */
+.topbar-title-row{gap:9px}
+.sections-master-toggle{width:31px;height:31px;flex:0 0 31px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--sage);display:grid;place-items:center;padding:6px;cursor:pointer;box-shadow:0 2px 7px #172c2110;transition:background .18s ease,transform .18s ease,border-color .18s ease}
+.sections-master-toggle svg{width:17px;height:17px;display:block}
+.sections-master-toggle:hover{background:var(--panel-soft);transform:translateY(-1px);border-color:var(--sage)}
+.sections-master-toggle[data-state="collapsed"]{background:var(--panel-soft);color:var(--deep);border-color:var(--sage)}
+.sections-master-toggle:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+@media(max-width:600px){.topbar-title-row{gap:7px}.sections-master-toggle{width:29px;height:29px;flex-basis:29px;padding:5px}}
 </style></head>
 <body><svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -246,7 +254,7 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 </aside>
 <main class="main">
 <svg class="header-leaf" viewBox="0 0 220 160" aria-hidden="true"><defs><linearGradient id="topLeaf" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#3e7c2e" stop-opacity=".16"/><stop offset=".7" stop-color="#79a33e" stop-opacity=".75"/><stop offset="1" stop-color="#b0c767" stop-opacity=".3"/></linearGradient></defs><path d="M205-15Q135 8 123 84Q205 71 205-15Z" fill="url(#topLeaf)"/><path d="M215 18Q143 37 141 114Q214 100 215 18Z" fill="url(#topLeaf)"/><path d="M133-4Q76 13 81 79Q151 65 133-4Z" fill="url(#topLeaf)"/><path d="M205-15Q177 43 123 84M215 18Q192 73 141 114M133-4Q109 35 81 79" fill="none" stroke="#4e783c" stroke-width=".9" stroke-opacity=".35"/></svg>
-<header class="topbar"><div class="topbar-title"><div class="topbar-title-row"><h1>Olá, <strong>Família Pereira!</strong></h1><div class="theme-toggle" role="group" aria-label="Aparência do painel"><button id="light" class="active" aria-label="Modo claro" title="Modo claro" aria-pressed="true"><svg stroke="currentColor" fill="none" stroke-width="1.7"><use href="#ico-sun"/></svg></button><button id="dark" aria-label="Modo escuro" title="Modo escuro" aria-pressed="false"><svg stroke="currentColor" fill="none" stroke-width="1.8"><use href="#ico-moon"/></svg></button></div></div><p>Aqui está o panorama das suas finanças.</p></div><div class="top-right"><button class="mini-action export-base" id="export-base" type="button" title="Baixar a base completa em Excel">⇩ Exportar base Excel</button><div class="update-status" title="Data da publicação mais recente do painel"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ico-refresh"/></svg><span>Atualizado em: <strong id="published-date">05/12/2026</strong></span></div></div></header>
+<header class="topbar"><div class="topbar-title"><div class="topbar-title-row"><h1>Olá, <strong>Família Pereira!</strong></h1><div class="theme-toggle" role="group" aria-label="Aparência do painel"><button id="light" class="active" aria-label="Modo claro" title="Modo claro" aria-pressed="true"><svg stroke="currentColor" fill="none" stroke-width="1.7"><use href="#ico-sun"/></svg></button><button id="dark" aria-label="Modo escuro" title="Modo escuro" aria-pressed="false"><svg stroke="currentColor" fill="none" stroke-width="1.8"><use href="#ico-moon"/></svg></button></div><button id="sections-master-toggle" class="sections-master-toggle" type="button" aria-label="Recolher todas as seções" aria-expanded="true" title="Recolher todas as seções"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5-4 5 4M5 13l5 4 5-4"/></svg></button></div><p>Aqui está o panorama das suas finanças.</p></div><div class="top-right"><button class="mini-action export-base" id="export-base" type="button" title="Baixar a base completa em Excel">⇩ Exportar base Excel</button><div class="update-status" title="Data da publicação mais recente do painel"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ico-refresh"/></svg><span>Atualizado em: <strong id="published-date">05/12/2026</strong></span></div></div></header>
 <section class="filters" aria-label="Filtros do dashboard"><div class="filter"><label for="year">Ano</label><div class="control"><select id="year"></select></div></div><div class="filter"><label for="month">Mês</label><div class="control"><select id="month"></select></div></div><div class="filter"><label for="type">Tipo</label><div class="control"><select id="type"><option value="all">Receitas e despesas</option><option value="income">Receitas</option><option value="expense">Despesas</option></select></div></div><div class="filter"><label for="category">Categoria</label><div class="control"><select id="category"><option value="all">Todas</option></select></div></div><div class="filter"><label for="subcategory">Subcategoria</label><div class="control"><select id="subcategory"><option value="all">Todas</option></select></div></div><div class="filter"><label for="status">Situação</label><div class="control"><select id="status"><option value="all">Todas</option></select></div></div><div class="filter search-filter"><svg fill="none" stroke="currentColor" stroke-width="1.6"><use href="#ico-search"/></svg><div class="search-text"><label for="search">Busca inteligente</label><div class="control"><input id="search" placeholder="Descrição, categoria ou subcategoria" autocomplete="off" spellcheck="false"/></div></div><button id="clear" class="filter-reset" title="Limpar filtros" aria-label="Limpar filtros">Limpar</button></div></section>
 <section class="kpis" aria-label="Resumo financeiro">
 <div class="kpi income" id="income-card" tabindex="0"><div class="kpi-head"><span class="mini-icon"><svg stroke="currentColor" fill="none" stroke-width="1.8"><use href="#ico-arrow-up"/></svg></span><span class="kpi-label">Receitas do período</span></div><div class="number" id="income">—</div><div class="kpi-note" id="income-note"></div><div class="bars-decor" aria-hidden="true"><i style="--bar-h:30%"></i><i style="--bar-h:50%"></i><i style="--bar-h:67%"></i><i style="--bar-h:83%"></i><i style="--bar-h:96%"></i></div></div>
@@ -277,7 +285,7 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
    <div class="credit-card-content"><div class="credit-card-balance"><span>Saldo disponível informado</span><strong>R$ 249,34</strong><small>Saldo real conferido em 04/12/2026</small></div><div class="credit-card-dates"><div><span>CRÉDITO MENSAL</span><strong>R$ 850,00</strong></div><div><span>RECARGA</span><strong>Dia útil mais próximo do dia 25</strong></div></div></div>
   </article>
   <article class="credit-card benefit-card ticket-benefit-card">
-   <div class="credit-card-bank"><div class="credit-bank-logo benefit-brand-logo ticket-logo"><img src="https://www.edenred.com.br/wp-content/uploads/2023/06/Ticket-Edenred-Logo-Web-300x119.png" alt="Logo oficial Ticket, marca Edenred"/></div><div class="credit-bank-name"><strong>Ticket · BR Coca</strong><span>Benefício alimentação</span></div><span class="credit-card-owner">VOUCHER</span></div>
+   <div class="credit-card-bank"><div class="credit-bank-logo benefit-brand-logo ticket-logo"><img src="https://www.edenred.com.br/wp-content/uploads/2023/06/Ticket-Edenred-Logo-Web-300x119.png" alt="Logo oficial Ticket, marca Edenred"/></div><div class="credit-bank-name"><strong>Ticket · VR Coca</strong><span>Benefício alimentação</span></div><span class="credit-card-owner">VOUCHER</span></div>
    <div class="credit-card-content"><div class="credit-card-balance"><span>Saldo disponível informado</span><strong>R$ 639,65</strong><small>Saldo real conferido em 04/12/2026</small></div><div class="credit-card-dates"><div><span>CRÉDITO MENSAL</span><strong>R$ 783,05</strong></div><div><span>CRÉDITO / USO</span><strong>Último dia útil · disponível dia 1º</strong></div></div></div>
   </article>
  </div>
@@ -464,7 +472,9 @@ async function exportBaseExcel(){
  }catch(error){alert('Não foi possível gerar o Excel: '+(error&&error.message?error.message:'erro inesperado'));button.textContent=original;button.disabled=false}
 }
 
+let mossSectionControls=[];
 function setupSectionCollapses(){
+ mossSectionControls=[];
  const sections=[
   {key:'evolution',panel:'#evolution-panel',header:'.panel-heading',targets:['#line-graph']},
   {key:'goals',panel:'#goals-panel',header:'.panel-heading',targets:['#goals']},
@@ -505,12 +515,35 @@ function setupSectionCollapses(){
    button.setAttribute('aria-label',collapsed?'Expandir '+section.key:'Recolher '+section.key);
    button.querySelector('span').textContent=collapsed?'＋':'−';
   };
-  button.addEventListener('click',()=>{
-   collapsed=!collapsed;apply();
+  const control={key:section.key,get collapsed(){return collapsed},setCollapsed(value){
+   collapsed=!!value;apply();
    try{localStorage.setItem('moss-section-'+section.key,collapsed?'collapsed':'expanded')}catch(e){}
-  });
+  }};
+  button.addEventListener('click',()=>{control.setCollapsed(!collapsed);updateSectionsMaster()});
+  mossSectionControls.push(control);
   apply();
  });
+ const master=document.getElementById('sections-master-toggle');
+ if(master&&!master.dataset.bound){
+  master.dataset.bound='true';
+  master.addEventListener('click',()=>{
+   const collapse=mossSectionControls.some(control=>!control.collapsed);
+   mossSectionControls.forEach(control=>control.setCollapsed(collapse));
+   updateSectionsMaster();
+  });
+ }
+ updateSectionsMaster();
+}
+function updateSectionsMaster(){
+ const master=document.getElementById('sections-master-toggle');
+ if(!master)return;
+ const allCollapsed=mossSectionControls.length>0&&mossSectionControls.every(control=>control.collapsed);
+ const allExpanded=mossSectionControls.every(control=>!control.collapsed);
+ const label=allCollapsed?'Expandir todas as seções':'Recolher todas as seções';
+ master.setAttribute('aria-label',label);
+ master.setAttribute('title',label);
+ master.setAttribute('aria-expanded',String(allExpanded));
+ master.dataset.state=allCollapsed?'collapsed':allExpanded?'expanded':'mixed';
 }
 function init(){let today=new Date(),yr=today.getFullYear(),mo=today.getMonth()+1;const years=[...new Set(DATA.map(r=>+r.date.slice(0,4)).concat(yr))].sort((a,b)=>b-a);$('year').innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');$('year').value=String(yr);$('month').innerHTML='<option value="all">Ano inteiro</option>'+months.map((v,i)=>`<option value="${i+1}">${v}</option>`).join('');$('month').value=String(mo);$('status').innerHTML='<option value="all">Todas</option>'+[...new Set(DATA.map(r=>r.status))].sort().map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('');populateCats();setTheme((()=>{try{return localStorage.getItem('moss-appearance')||'light'}catch(e){return 'light'}})());for(const id of ['year','month','type','subcategory','status'])$(id).addEventListener('change',()=>render(true));$('category').addEventListener('change',()=>{populateSubs();render(true)});$('search').addEventListener('input',()=>render(true));$('clear').addEventListener('click',reset);$('export-base').addEventListener('click',exportBaseExcel);$('light').onclick=()=>setTheme('light');$('dark').onclick=()=>setTheme('dark');$('prev-page').onclick=()=>{page--;renderTable()};$('next-page').onclick=()=>{page++;renderTable()};$('all-records').onclick=()=>openDialog('records');$('dialog-close').onclick=closeDialog;$('overlay').onclick=e=>{if(e.target===$('overlay'))closeDialog()};$('monthly-close').onclick=closeMonthlyReport;$('monthly-overlay').onclick=e=>{if(e.target===$('monthly-overlay'))closeMonthlyReport()};$('monthly-period').addEventListener('change',renderMonthlyReport);$('dialog-prev').onclick=()=>{dialogPage--;renderDialog()};$('dialog-next').onclick=()=>{dialogPage++;renderDialog()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideTip();closeDialog();closeMonthlyReport()}});$('tooltip-dismiss').onclick=hideTip;document.querySelectorAll('[data-nav]').forEach(el=>el.onclick=()=>nav(el.dataset.nav));setupTooltips();setupSectionCollapses();render(true)}
 function populateCats(){let cur=$('category').value;let cats=[...new Set(DATA.map(r=>r.cat))].sort((a,b)=>a.localeCompare(b,'pt-BR'));$('category').innerHTML='<option value="all">Todas</option>'+cats.map(v=>`<option value="${safe(v)}">${safe(v)}</option>`).join('');$('category').value=cats.includes(cur)?cur:'all';populateSubs()}
