@@ -151,6 +151,18 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 @media(max-width:600px){.topbar{display:block;margin-bottom:12px}.topbar-title{display:flex;flex-direction:column;gap:3px}.topbar-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.topbar-title-row h1{font-size:23px;white-space:nowrap;letter-spacing:-.7px}.topbar-title p{font-size:11px}.theme-toggle{flex:none}.theme-toggle button{height:29px;width:31px}.top-right{margin-top:9px;justify-content:space-between}.credit-tracker{padding:13px 11px 11px;border-radius:18px}.credit-tracker-grid{grid-template-columns:1fr;gap:9px}.credit-card{padding:12px 12px 11px}.credit-card-content{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:11px}.credit-card-balance>strong{font-size:22px}.credit-card-dates{gap:6px;padding-left:9px}.credit-card-dates strong{font-size:9px}.credit-bank-logo{width:35px;height:35px}.credit-bank-name strong{font-size:13px}}
 @media(max-width:360px){.topbar-title-row h1{font-size:20px}.credit-card-content{grid-template-columns:1fr}.credit-card-dates{border-left:0;border-top:1px solid var(--border);padding:9px 0 0}.credit-card-balance>strong{font-size:21px}}
 .santander-card[role="button"]{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}.santander-card[role="button"]:hover{transform:translateY(-2px);box-shadow:0 9px 22px #28392d14}.santander-card[role="button"]:focus-visible{outline:2px solid var(--sage);outline-offset:3px}.statement-summary{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;padding:15px;border:1px solid var(--border);border-radius:16px;background:var(--panel-grad);margin-bottom:18px}.statement-summary>div:first-child{display:flex;flex-direction:column;gap:4px}.statement-summary span{font-size:9px;letter-spacing:.8px;font-weight:850;color:var(--muted)}.statement-summary strong{font-size:25px;letter-spacing:-.8px;color:var(--ink)}.statement-summary small{font-size:10px;color:var(--muted)}.statement-months{display:flex;flex-direction:column;justify-content:center;gap:9px;border-left:1px solid var(--border);padding-left:14px}.statement-months>div{display:flex;justify-content:space-between;align-items:center;gap:8px}.statement-months>div strong{font-size:14px}.statement-section-title{font-size:13px;margin:14px 0 8px;color:var(--ink)}.statement-note{font-size:10px;line-height:1.5;color:var(--muted);margin-top:12px}@media(max-width:560px){.statement-summary{grid-template-columns:1fr}.statement-months{border-left:0;border-top:1px solid var(--border);padding:10px 0 0}.statement-summary strong{font-size:23px}}
+/* Ajustes finos solicitados: marca, saldo em contas e gráfico de categorias */
+.santander-logo{display:grid;place-items:center;overflow:hidden}
+.santander-logo .santander-mark{display:block;width:25px;height:25px;flex:none;object-fit:contain}
+.money-line[data-help="accounts"]>strong{font-size:14px;font-weight:850;letter-spacing:-.25px;color:#155b43}
+.donut-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:6px}
+.donut-holder{width:100%;overflow:visible}
+.donut-graphic{width:clamp(118px,45vw,165px);height:auto;aspect-ratio:1;flex:none}
+.donut-graphic:before{inset:clamp(25px,9.2vw,34px)}
+.donut-inner{inset:0;padding:0 3px}
+.donut-inner small{font-size:clamp(8px,2.7vw,10px);letter-spacing:1.4px}
+.donut-inner strong{font-size:clamp(13px,4.35vw,19px);line-height:1.2;letter-spacing:-.45px;white-space:nowrap}
+@media(max-width:360px){.donut-layout{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:4px}.donut-graphic{width:clamp(116px,43vw,132px)}.donut-graphic:before{inset:27px}.donut-inner strong{font-size:13px}.category-item{font-size:10px}.money-line[data-help="accounts"]>strong{font-size:14px}}
 </style></head>
 <body><svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -216,7 +228,7 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
    <div class="credit-card-content"><div class="credit-card-balance"><span>Fatura em aberto</span><strong id="bill-nubank-mel">—</strong><small id="bill-status-nubank-mel">—</small></div><div class="credit-card-dates"><div><span>FECHAMENTO</span><strong>Último dia do mês</strong></div><div><span>VENCIMENTO</span><strong>Dia 7</strong></div></div></div>
   </article>
   <article class="credit-card santander-card" id="santander-statement-card" role="button" tabindex="0" aria-label="Abrir detalhamento da fatura Santander">
-   <div class="credit-card-bank"><div class="credit-bank-logo santander-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Banco_Santander_Logotipo.svg" alt="Logo Santander"/></div><div class="credit-bank-name"><strong>Santander</strong><span>Cartão de crédito</span></div><span class="credit-card-owner">CARTÃO</span></div>
+   <div class="credit-card-bank"><div class="credit-bank-logo santander-logo"><svg class="santander-mark" viewBox="0 0 32 32" role="img" aria-label="Logo Santander"><path d="M16.2 2.4c2.4 4.2 1.2 7.1-.5 9.6-1.2 1.8-2.4 3.4-2.4 5.6 0 1.6.8 3 2.1 3.9-4.5-.2-7.7-3.1-7.7-7.1 0-4.2 3.4-7.5 8.5-12Z" fill="#EC0000"/><path d="M19.1 5.1c4.4 3.4 7 7.1 7 11.1 0 5.4-4.4 9.1-10.4 9.1-4.8 0-8.3-2.5-9.2-6.3 2 1.5 4.1 2.2 6.4 2.2 4.4 0 7.4-2.7 7.4-6.7 0-2.9-1.4-5.7-1.2-9.4Z" fill="#EC0000"/><path d="M11.1 17.2c1.4 2.1 3.3 3.2 5.8 3.2 1.8 0 3.3-.6 4.5-1.7-.8 3.1-3.5 5.1-7.1 5.1-2.8 0-5.1-1.4-6.2-3.7 1.1.2 2.1-.8 3-2.9Z" fill="#EC0000"/></svg></div><div class="credit-bank-name"><strong>Santander</strong><span>Cartão de crédito</span></div><span class="credit-card-owner">CARTÃO</span></div>
    <div class="credit-card-content"><div class="credit-card-balance"><span>Fatura em aberto</span><strong id="bill-santander">—</strong><small id="bill-status-santander">—</small></div><div class="credit-card-dates"><div><span>FECHAMENTO</span><strong>Dia 18</strong></div><div><span>VENCIMENTO</span><strong>Dia 25</strong></div></div></div>
   </article>
  </div>
@@ -249,11 +261,8 @@ const actual=(r)=>['paga','pago','recebido','recebida'].includes(N(r.status));
 /* Saldo de referência em 31/10/2026; conciliação da diferença histórica ainda pendente de comprovação. */
 let REFERENCE={accounts:3295.53,asOf:'31/10/2026'};
 const RESERVES=[
- {name:'Férias · orçamento de dezembro',amount:1654.91},
- {name:'Pagamento Isabela — bebidas Coca · dezembro',amount:58.02},
- {name:'Caução Jaboticabal',amount:1600},
- {name:'Reserva',amount:397.65},
- {name:'Reserva de emergência',amount:0}
+ {name:'Caução do aluguel · Jaboticabal',amount:1600},
+ {name:'Reserva de emergência',amount:5000}
 ];
 const CARD_SETTLEMENTS=[
  {date:'2026-11-03',amount:3761.71,card:'Nubank - Mel',account:'Carteira',desc:'Quitação de fatura Nubank Mel (31/10/2026)'},
