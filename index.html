@@ -109,11 +109,11 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 @media(max-height:850px) and (min-width:1100px){.main{padding-top:11px}.topbar{min-height:56px;margin-bottom:8px}.filters{margin-bottom:11px}.kpi{min-height:136px;padding-top:12px;padding-bottom:10px}.kpi .number{margin-top:10px}.analytics{margin-top:11px}.upper-panel{height:262px}.line-graph{height:188px}.goals-row{margin-top:12px}.goal{height:169px}.goal-main{margin-top:10px}.meter{width:82px;height:82px}.lower{margin-top:11px}.lower-panel{height:239px}.donut-graphic{height:144px;width:144px}.transactions td{padding:6px 2px}}
 
 /* Acompanhamento das faturas e seletor de tema reposicionado no cabeçalho */
-.topbar{align-items:flex-start}
-.topbar-title{position:relative;min-width:0;padding-top:0}
-.topbar-title>.theme-toggle{position:absolute;right:0;top:-2px;transform:translateX(calc(100% + 12px))}
-.topbar-title h1{padding-right:86px}
-.top-right{padding-top:4px;gap:14px}
+.topbar{align-items:flex-start;flex-wrap:wrap}
+.topbar-title{position:relative;min-width:0;flex:1 0 100%;padding-top:0}
+.topbar-title>.theme-toggle{position:absolute;right:0;top:0;transform:none}
+.topbar-title h1{padding-right:92px}
+.top-right{padding-top:4px;gap:14px;margin-left:auto}
 .credit-tracker{margin:0 0 20px;padding:17px 18px 13px;border:1px solid var(--border);border-radius:21px;background:var(--surface);box-shadow:var(--shadow)}
 .credit-tracker-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
 .credit-tracker-heading h2{font-size:15px;font-weight:850;letter-spacing:-.3px;margin:0;color:var(--ink)}
