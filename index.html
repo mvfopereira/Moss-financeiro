@@ -129,7 +129,7 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 .credit-bank-logo{width:39px;height:39px;flex:none;display:grid;place-items:center;border-radius:12px;background:#f3eafa;border:1px solid #eadcf7}
 .credit-bank-logo img{width:25px;height:25px;object-fit:contain;display:block}
 .santander-logo{background:#fff0ef;border-color:#f8d9d6}
-.santander-logo img{width:27px;height:27px}
+.santander-logo{overflow:hidden}.santander-logo img{width:222px;height:39px;max-width:none;object-fit:fill;object-position:left center}
 .credit-bank-name{display:flex;flex-direction:column;gap:2px;min-width:0}
 .credit-bank-name strong{font-size:14px;line-height:1.1;font-weight:900;letter-spacing:-.3px}
 .credit-bank-name span{font-size:9px;color:var(--muted)}
@@ -215,7 +215,7 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
    <div class="credit-card-content"><div class="credit-card-balance"><span>Fatura em aberto</span><strong id="bill-nubank-mel">—</strong><small id="bill-status-nubank-mel">—</small></div><div class="credit-card-dates"><div><span>FECHAMENTO</span><strong>Último dia do mês</strong></div><div><span>VENCIMENTO</span><strong>Dia 7</strong></div></div></div>
   </article>
   <article class="credit-card santander-card">
-   <div class="credit-card-bank"><div class="credit-bank-logo santander-logo"><img src="https://cdn.simpleicons.org/santander/EC0000" alt="Logo Santander"/></div><div class="credit-bank-name"><strong>Santander</strong><span>Cartão de crédito</span></div><span class="credit-card-owner">CARTÃO</span></div>
+   <div class="credit-card-bank"><div class="credit-bank-logo santander-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Banco_Santander_Logotipo.svg" alt="Logo Santander"/></div><div class="credit-bank-name"><strong>Santander</strong><span>Cartão de crédito</span></div><span class="credit-card-owner">CARTÃO</span></div>
    <div class="credit-card-content"><div class="credit-card-balance"><span>Fatura em aberto</span><strong id="bill-santander">—</strong><small id="bill-status-santander">—</small></div><div class="credit-card-dates"><div><span>FECHAMENTO</span><strong>Dia 18</strong></div><div><span>VENCIMENTO</span><strong>Dia 25</strong></div></div></div>
   </article>
  </div>
@@ -264,13 +264,13 @@ const CARD_SETTLEMENTS=[
    Contas de origem permanecem distintas no histórico, mesmo com Carteira consolidada. */
 /* Referências dos aplicativos em 07/11/2026; sem alterar despesas individuais. */
 const CARD_REFERENCE={month:'2026-11',asOf:'07/11/2026',nubank:1639.36,santander:206.87,ledgerNubank:1703.92,ledgerSantander:206.86};
-const isCreditCommitment=(r,monthKey)=>r.value<0&&r.date.slice(0,7)===monthKey&&N(r.status)==='pendente'&&N(r.pay)==='cartao de credito'&&(N(r.account)==='nubank - mel'||N(r.account)==='santander - cartao de credito');
+const isCreditCommitment=(r,monthKey)=>r.value<0&&r.date.slice(0,7)===monthKey&&N(r.status)==='pendente'&&N(r.pay)==='cartao de credito'&&(N(r.account)==='nubank - mel'||N(r.account)==='santander'||N(r.account)==='santander - cartao de credito');
 /* Cartões e contas previstas são conjuntos disjuntos. Agrupamento por mês da data cadastrada. */
 function monthlyObligations(todayISO){
  const monthKey=todayISO.slice(0,7),rows=DATA.filter(r=>r.date.slice(0,7)===monthKey&&r.value<0&&N(r.status)==='pendente');
  const cards=rows.filter(r=>isCreditCommitment(r,monthKey)),planned=rows.filter(r=>!isCreditCommitment(r,monthKey));
  const amount=items=>items.reduce((v,r)=>v+Math.round(-r.value*100),0)/100;
- const ledgerCredit=amount(cards),nubank=amount(cards.filter(r=>N(r.account)==='nubank - mel')),santander=amount(cards.filter(r=>N(r.account)==='santander - cartao de credito'));
+ const ledgerCredit=amount(cards),nubank=amount(cards.filter(r=>N(r.account)==='nubank - mel')),santander=amount(cards.filter(r=>N(r.account)==='santander'||N(r.account)==='santander - cartao de credito'));
  const usingReference=monthKey===CARD_REFERENCE.month;
  const offsetN=usingReference?Math.round((CARD_REFERENCE.nubank-CARD_REFERENCE.ledgerNubank)*100)/100:0;
  const offsetS=usingReference?Math.round((CARD_REFERENCE.santander-CARD_REFERENCE.ledgerSantander)*100)/100:0;
@@ -285,7 +285,7 @@ function renderCreditTracker(obligations,todayISO){
  const amount=items=>items.reduce((total,r)=>total+Math.round(-r.value*100),0)/100;
  const payment=card=>CARD_SETTLEMENTS.filter(r=>r.statementMonth===todayISO.slice(0,7)&&r.date<=todayISO&&r.card===card).reduce((total,r)=>total+Math.round(r.amount*100),0)/100;
  const melBase=amount(rows.filter(r=>N(r.account)==='nubank - mel'));
- const santanderBase=amount(rows.filter(r=>N(r.account)==='santander - cartao de credito'));
+ const santanderBase=amount(rows.filter(r=>N(r.account)==='santander'||N(r.account)==='santander - cartao de credito'));
  const mel=Math.max(0,Math.round((melBase+obligations.offsetN-payment('Nubank - Mel'))*100)/100);
  const santander=Math.max(0,Math.round((santanderBase+obligations.offsetS-payment('Santander - Cartão De Crédito'))*100)/100);
  const day=Number(todayISO.slice(8,10)),year=Number(todayISO.slice(0,4)),month=Number(todayISO.slice(5,7));
