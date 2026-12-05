@@ -182,7 +182,6 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 <section class="credit-tracker" aria-label="Acompanhamento das faturas dos cartões">
  <div class="credit-tracker-heading"><div><h2>Faturas dos cartões</h2><p>Valores acompanhados pelos lançamentos pendentes da carteira</p></div><span class="credit-live-label">ACOMPANHAMENTO</span></div>
  <div class="credit-tracker-grid">
-  <article class="credit-card nubank-card"><div class="credit-card-top"><span class="credit-card-brand">NUBANK</span><span class="credit-card-owner">MARCUS</span></div><div class="credit-card-caption">Fatura em aberto</div><strong class="credit-card-amount" id="bill-nubank-marcus">—</strong><div class="credit-card-meta"><span>Fecha no último dia do mês</span><b>Vence dia 7</b></div><div class="credit-card-status" id="bill-status-nubank-marcus">—</div></article>
   <article class="credit-card mel-card"><div class="credit-card-top"><span class="credit-card-brand">NUBANK</span><span class="credit-card-owner">MEL</span></div><div class="credit-card-caption">Fatura em aberto</div><strong class="credit-card-amount" id="bill-nubank-mel">—</strong><div class="credit-card-meta"><span>Fecha no último dia do mês</span><b>Vence dia 7</b></div><div class="credit-card-status" id="bill-status-nubank-mel">—</div></article>
   <article class="credit-card santander-card"><div class="credit-card-top"><span class="credit-card-brand">SANTANDER</span><span class="credit-card-owner">CARTÃO</span></div><div class="credit-card-caption">Fatura em aberto</div><strong class="credit-card-amount" id="bill-santander">—</strong><div class="credit-card-meta"><span>Fecha dia 18</span><b>Vence dia 25</b></div><div class="credit-card-status" id="bill-status-santander">—</div></article>
  </div>
@@ -265,17 +264,14 @@ function renderCreditTracker(obligations,todayISO){
  const amount=items=>items.reduce((total,r)=>total+Math.round(-r.value*100),0)/100;
  const payment=card=>CARD_SETTLEMENTS.filter(r=>r.statementMonth===todayISO.slice(0,7)&&r.date<=todayISO&&r.card===card).reduce((total,r)=>total+Math.round(r.amount*100),0)/100;
  const melBase=amount(rows.filter(r=>N(r.account)==='nubank - mel'));
- const marcusBase=amount(rows.filter(r=>N(r.account)==='nubank - marcus'));
  const santanderBase=amount(rows.filter(r=>N(r.account).startsWith('santander')));
  const mel=Math.max(0,Math.round((melBase+obligations.offsetN-payment('Nubank - Mel'))*100)/100);
- const marcus=Math.max(0,Math.round((marcusBase-payment('Nubank - Marcus'))*100)/100);
  const santander=Math.max(0,Math.round((santanderBase+obligations.offsetS-payment('Santander - Cartão De Crédito'))*100)/100);
  const day=Number(todayISO.slice(8,10)),year=Number(todayISO.slice(0,4)),month=Number(todayISO.slice(5,7));
  const lastDay=new Date(year,month,0).getDate();
  const set=(id,value)=>{const el=$(id);if(el)el.textContent=brPositive(value)};
  const status=(id,text)=>{const el=$(id);if(el)el.textContent=text};
- set('bill-nubank-marcus',marcus);set('bill-nubank-mel',mel);set('bill-santander',santander);
- status('bill-status-nubank-marcus',marcus>0?'Em aberto · conferir no aplicativo':'Sem valor pendente registrado');
+set('bill-nubank-mel',mel);set('bill-santander',santander);
  status('bill-status-nubank-mel',mel>0?'Em aberto · conferir no aplicativo':'Sem valor pendente registrado');
  status('bill-status-santander',santander>0?'Em aberto · conferir no aplicativo':'Sem valor pendente registrado');
 }
