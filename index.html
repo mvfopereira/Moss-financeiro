@@ -293,9 +293,15 @@ function renderCreditTracker(obligations,todayISO){
  const lastDay=new Date(year,month,0).getDate();
  const set=(id,value)=>{const el=$(id);if(el)el.textContent=brPositive(value)};
  const status=(id,text)=>{const el=$(id);if(el)el.textContent=text};
-set('bill-nubank-mel',mel);set('bill-santander',santander);
+const cycleDay=Number(todayISO.slice(8,10)),cycleYear=Number(todayISO.slice(0,4)),cycleMonth=Number(todayISO.slice(5,7))-1;
+ const cycleStart=new Date(cycleYear,cycleMonth-(cycleDay<=18?1:0),cycleDay<=18?18:19);
+ const cycleEnd=new Date(cycleYear,cycleMonth+(cycleDay<=18?0:1),18);
+ const toISO=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const statementRows=DATA.filter(r=>r.date>=toISO(cycleStart)&&r.date<=toISO(cycleEnd)&&r.value<0&&N(r.status)==='pendente'&&N(r.pay)==='cartao de credito'&&(N(r.account)==='santander'||N(r.account)==='santander - cartao de credito'));
+ const statementTotal=amount(statementRows);
+ set('bill-nubank-mel',mel);set('bill-santander',statementTotal);
  status('bill-status-nubank-mel',mel>0?'Em aberto · conferir no aplicativo':'Sem valor pendente registrado');
- status('bill-status-santander',santander>0?'Em aberto · conferir no aplicativo':'Sem valor pendente registrado');
+ status('bill-status-santander',statementTotal>0?'Fatura do ciclo atual · toque para detalhar':'Sem valor pendente registrado');
 }
 function commitmentNow(todayISO){return monthlyObligations(todayISO).credit}
 function positionNow(){
