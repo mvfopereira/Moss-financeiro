@@ -250,7 +250,7 @@ function positionNow(){
 }
 function positionDate(iso){return iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)}
 
-const GOAL_SPECS=[{name:'Supermercado',max:1600,test:r=>N(r.sub)==='supermercado',icon:'ico-bag',active:'#cf5347',light:'#ffd2bd'},{name:'Lazer',max:500,test:r=>N(r.cat)==='lazer',icon:'ico-glass',active:'#d99a2b',light:'#f8e3ae'},{name:'Extra',max:800,test:r=>N(r.cat)==='extras'&&['compras marcus','compras mel'].includes(N(r.sub)),icon:'ico-layers',active:'#08795a',light:'#b2e4c4'}];
+const GOAL_SPECS=[{name:'Supermercado',max:1600,test:r=>N(r.sub)==='supermercado',icon:'ico-bag',active:'#cf5347',light:'#ffd2bd'},{name:'Lazer',max:500,test:r=>N(r.cat)==='lazer',icon:'ico-glass',active:'#d99a2b',light:'#f8e3ae'},{name:'Compras',max:800,test:r=>N(r.cat)==='extras'&&['compras marcus','compras mel'].includes(N(r.sub)),icon:'ico-layers',active:'#08795a',light:'#b2e4c4'}];
 let filtered=[],page=0,dialogPage=0,chartMonths=[],chartSelection=null,graphSvg=null,donutSegments=[];
 const svgIcon=(name,stroke='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#${name}"/></svg>`;
 function openMonthlyReport(){
@@ -372,7 +372,7 @@ function renderGoals(){
   let rows=[];
   if(g.name==='Lazer'){
    for(const sub of ['Delivery','Passeios'])rows.push([sub,brPositive(-sum(goalRows.filter(r=>N(r.cat)==='lazer'&&N(r.sub)===N(sub))))]);
-  }else if(g.name==='Extra'){
+  }else if(g.name==='Compras'){
    const extraRows=goalRows.filter(r=>N(r.cat)==='extras');
    for(const sub of ['Compras Marcus','Compras Mel'])rows.push([sub+' · entra na meta',brPositive(-sum(extraRows.filter(r=>N(r.sub)===N(sub))))]);
    const other=new Map();extraRows.filter(r=>!['compras marcus','compras mel'].includes(N(r.sub))).forEach(r=>other.set(r.sub||'Outros',(other.get(r.sub||'Outros')||0)-r.value));
