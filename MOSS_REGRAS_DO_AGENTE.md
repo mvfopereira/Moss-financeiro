@@ -15,6 +15,41 @@
 - Nubank Mel e Santander podem ter Pix ou cartão. Se o usuário disser apenas “no crédito” sem identificar o cartão, perguntar se foi Nubank Mel ou Santander.
 - Transferências recebidas de terceiros são receitas quando não forem transferências entre contas próprias. Despesas pagas por transferência continuam sendo despesas reais.
 
+## Procedimento obrigatório quando o usuário confirmar pagamento de fatura
+
+Esta rotina é obrigatória sempre que o usuário disser, de forma explícita, que pagou ou quitou uma fatura (por exemplo: “o cartão foi pago”, “paguei a fatura”, “fatura quitada”). Não basta responder que entendeu: é necessário executar e conferir as alterações na base do Moss.
+
+### 1. Identificar a fatura correta
+- Identificar o cartão (Nubank Mel ou Santander) e o ciclo/fatura quitado. Se o cartão ou o ciclo não estiver claro, perguntar antes de alterar qualquer lançamento.
+- Nubank Mel: ciclo mensal com fechamento no último dia do mês.
+- Santander: ciclo de 19 do mês anterior até o dia 18 do mês de fechamento, inclusive. Exemplo: ciclo 19/11 a 18/12.
+- A data do pagamento não muda o ciclo ao qual as compras pertencem.
+- Se o usuário informar apenas “paguei o cartão” e houver mais de uma fatura/cartão em aberto, não escolher por conta própria.
+
+### 2. Quitação integral confirmada
+- Registrar a quitação em `CARD_SETTLEMENTS` com, no mínimo: cartão identificado, data efetiva do pagamento, valor efetivamente pago, identificador do ciclo/fatura e indicação de quitação integral.
+- Localizar na base `DATA` todos os lançamentos negativos com pagamento por cartão de crédito que pertençam àquela fatura/ciclo.
+- Alterar o campo `status` de cada uma dessas linhas de `Pendente` para `Paga`. Não basta registrar a quitação no resumo do cartão: cada despesa/ parcela do ciclo precisa refletir a baixa individualmente na planilha.
+- Conferir e informar quantas linhas foram alteradas e o total baixado. Comparar a soma dos lançamentos selecionados com o valor da fatura; se houver diferença, não inventar ajuste nem alterar lançamentos de outro ciclo. Apresentar a divergência e pedir orientação quando necessário.
+- Não alterar lançamentos de Pix, débito, crediário, contas bancárias ou compras de outro cartão.
+- Parcelas futuras que ainda não pertencem ao ciclo quitado permanecem `Pendente`, mesmo quando fazem parte da mesma compra parcelada.
+- Não apagar lançamentos nem mudar suas datas, valores, categorias, subcategorias ou descrições durante a baixa.
+
+### 3. Pagamento parcial
+- Se o usuário disser que pagou apenas parte da fatura, registrar em `CARD_SETTLEMENTS` o valor parcial, a data e o cartão/ciclo.
+- Não marcar as compras individuais como `Paga`; manter os lançamentos da fatura pendentes e informar o saldo remanescente. Não distribuir o pagamento entre compras arbitrariamente.
+- Se a confirmação não deixar claro se o pagamento foi integral ou parcial, perguntar antes de atualizar a base.
+
+### 4. Regras de cálculo e prevenção de duplicidade
+- Fechamento da fatura não é pagamento. A fatura fechada continua em “Cartões pendentes” e na disponibilidade financeira até a quitação efetiva.
+- O saldo pendente deve acumular faturas fechadas não pagas e compras do ciclo atual, sem reiniciar ou desaparecer no dia seguinte ao fechamento.
+- Compras novas feitas após o fechamento entram no ciclo seguinte e são somadas ao compromisso já em aberto.
+- Um pagamento registrado em `CARD_SETTLEMENTS` deve reduzir o saldo em aberto uma única vez. Não descontar novamente o mesmo pagamento por ter alterado as linhas de despesas para `Paga`.
+- As linhas marcadas como `Paga` após quitação integral não podem continuar compondo o saldo pendente. O mecanismo de liquidação e a mudança de status devem ser conciliados para não duplicar a baixa nem apagar compras de ciclos futuros.
+- Não usar valores fixos de fatura como saldo permanente. Valores informados pelo usuário em aplicativo podem servir como conciliação/base inicial datada, mas compras posteriores, pagamentos parciais e quitações precisam atualizar o saldo automaticamente.
+- Antes de concluir qualquer atualização, verificar: cartão, ciclo, valor pago, número de lançamentos alterados, soma dos lançamentos baixados, saldo remanescente e ausência de alteração em parcelas futuras.
+- Após executar, relatar claramente o que foi registrado e confirmar que as linhas individuais foram atualizadas. Nunca afirmar que a quitação foi concluída se a gravação na base ou a verificação falhar.
+
 ## Registros estimados e provisórios
 - Preservar explicitamente os indicadores `estimated` e `provisionalDate` quando existirem.
 - Um lançamento marcado como estimado não deve ser tratado como gasto concreto/confirmado nem como valor efetivamente pago.
