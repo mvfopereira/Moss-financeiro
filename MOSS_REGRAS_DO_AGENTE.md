@@ -22,7 +22,7 @@ Esta rotina é obrigatória sempre que o usuário disser, de forma explícita, q
 ### 1. Identificar a fatura correta
 - Identificar o cartão (Nubank Mel ou Santander) e o ciclo/fatura quitado. Se o cartão ou o ciclo não estiver claro, perguntar antes de alterar qualquer lançamento.
 - Nubank Mel: ciclo mensal com fechamento no último dia do mês.
-- Santander: ciclo de 19 do mês anterior até o dia 18 do mês de fechamento, inclusive. Exemplo: ciclo 19/11 a 18/12.
+- Santander: ciclo de 18 do mês anterior até o dia 18 do mês de fechamento, inclusive. Exemplo: ciclo 18/11 a 18/12; o ciclo seguinte começa em 19/12 e vai até 18/01. O dia 18 pertence ao ciclo que está fechando.
 - A data do pagamento não muda o ciclo ao qual as compras pertencem.
 - Se o usuário informar apenas “paguei o cartão” e houver mais de uma fatura/cartão em aberto, não escolher por conta própria.
 
