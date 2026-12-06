@@ -330,16 +330,11 @@ const CARD_SETTLEMENTS=[
 /* Compromissos são somente parcelas de crédito Nubank ou Santander do mês vigente.
    Contas de origem permanecem distintas no histórico, mesmo com Carteira consolidada. */
 /* Referências dos aplicativos em 07/11/2026; sem alterar despesas individuais. */
-const CARD_REFERENCE={month:'2026-11',asOf:'07/11/2026',nubank:1639.36,santander:206.87,ledgerNubank:1703.92,ledgerSantander:206.86};
+const isCreditCommitment=(r,monthKey)=>r.value<0&&r.date.slice(0,7)===monthKey&&N(r.status)==='pendente'&&N(r.pay)==='cartao de credito'&&(N(r.account)==='nubank - mel'||N(r.account)==='santander'||N(r.account)==='santander - cartao de credito');
+/* Cartões e contas previstas são conjuntos disjuntos. Agrupamento por mês da data cadastrada. */
 function monthlyObligations(todayISO){
- const monthKey=todayISO.slice(0,7),[year,month]=monthKey.split('-').map(Number);
- const prevMonth=new Date(year,month-2,1),prevKey=prevMonth.getFullYear()+'-'+String(prevMonth.getMonth()+1).padStart(2,'0');
- const santanderStart=prevKey+'-19',santanderEnd=monthKey+'-18';
- const nubankStart=prevKey+'-01',nubankEnd=prevKey+'-'+String(new Date(year,month-1,0).getDate()).padStart(2,'0');
- const pending=DATA.filter(r=>r.value<0&&N(r.status)==='pendente');
- const isCard=r=>N(r.pay)==='cartao de credito'&&(N(r.account)==='nubank - mel'||N(r.account)==='santander'||N(r.account)==='santander - cartao de credito');
- const cards=pending.filter(r=>isCard(r)&&((N(r.account)==='nubank - mel'&&r.date>=nubankStart&&r.date<=nubankEnd)||((N(r.account)==='santander'||N(r.account)==='santander - cartao de credito')&&r.date>=santanderStart&&r.date<=santanderEnd)));
- const planned=pending.filter(r=>r.date.slice(0,7)===monthKey&&!isCard(r));
+ const monthKey=todayISO.slice(0,7),rows=DATA.filter(r=>r.date.slice(0,7)===monthKey&&r.value<0&&N(r.status)==='pendente');
+ const cards=rows.filter(r=>isCreditCommitment(r,monthKey)),planned=rows.filter(r=>!isCreditCommitment(r,monthKey));
  const amount=items=>items.reduce((v,r)=>v+Math.round(-r.value*100),0)/100;
  const ledgerCredit=amount(cards),nubank=amount(cards.filter(r=>N(r.account)==='nubank - mel')),santander=amount(cards.filter(r=>N(r.account)==='santander'||N(r.account)==='santander - cartao de credito'));
  const usingReference=monthKey===CARD_REFERENCE.month;
@@ -349,16 +344,40 @@ function monthlyObligations(todayISO){
  const paid=card=>payments.filter(r=>r.card===card).reduce((total,r)=>total+Math.round(r.amount*100),0);
  const nubankDue=Math.max(0,Math.round((nubank+offsetN)*100)-paid('Nubank - Mel'));
  const santanderDue=Math.max(0,Math.round((santander+offsetS)*100)-paid('Santander - Cartão De Crédito'));
- return {cards,planned,payments,credit:(nubankDue+santanderDue)/100,other:amount(planned),ledgerCredit,usingReference,offsetN,offsetS,nubank:nubankDue/100,santander:santanderDue/100,cycle:{nubankStart,nubankEnd,santanderStart,santanderEnd}};
+ return {cards,planned,payments,credit:(nubankDue+santanderDue)/100,other:amount(planned),ledgerCredit,usingReference,offsetN,offsetS,nubank:nubankDue/100,santander:santanderDue/100};
 }
 function renderCreditTracker(obligations,todayISO){
+ const rows=obligations.cards;
+ const amount=items=>items.reduce((total,r)=>total+Math.round(-r.value*100),0)/100;
+ const payment=card=>CARD_SETTLEMENTS.filter(r=>r.statementMonth===todayISO.slice(0,7)&&r.date<=todayISO&&r.card===card).reduce((total,r)=>total+Math.round(r.amount*100),0)/100;
+ const melBase=amount(rows.filter(r=>N(r.account)==='nubank - mel'));
+ const santanderBase=amount(rows.filter(r=>N(r.account)==='santander'||N(r.account)==='santander - cartao de credito'));
+ const mel=Math.max(0,Math.round((melBase+obligations.offsetN-payment('Nubank - Mel'))*100)/100);
+ const santander=Math.max(0,Math.round((santanderBase+obligations.offsetS-payment('Santander - Cartão De Crédito'))*100)/100);
+ const day=Number(todayISO.slice(8,10)),year=Number(todayISO.slice(0,4)),month=Number(todayISO.slice(5,7));
+ const lastDay=new Date(year,month,0).getDate();
  const set=(id,value)=>{const el=$(id);if(el)el.textContent=brPositive(value)};
  const status=(id,text)=>{const el=$(id);if(el)el.textContent=text};
- set('bill-nubank-mel',obligations.nubank);set('bill-santander',obligations.santander);
- status('bill-status-nubank-mel',obligations.nubank>0?'Fatura com vencimento dia 7 · ciclo anterior':'Sem valor pendente registrado');
- status('bill-status-santander',obligations.santander>0?'Fatura com vencimento dia 25 · ciclo 19 a 18':'Sem valor pendente registrado');
+const cycleDay=Number(todayISO.slice(8,10)),cycleYear=Number(todayISO.slice(0,4)),cycleMonth=Number(todayISO.slice(5,7))-1;
+ const cycleStart=new Date(cycleYear,cycleMonth-(cycleDay<=18?1:0),cycleDay<=18?18:19);
+ const cycleEnd=new Date(cycleYear,cycleMonth+(cycleDay<=18?0:1),18);
+ const toISO=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const statementRows=DATA.filter(r=>r.date>=toISO(cycleStart)&&r.date<=toISO(cycleEnd)&&r.value<0&&N(r.status)==='pendente'&&N(r.pay)==='cartao de credito'&&(N(r.account)==='santander'||N(r.account)==='santander - cartao de credito'));
+ const statementTotal=amount(statementRows);
+ set('bill-nubank-mel',mel);set('bill-santander',statementTotal);
+ status('bill-status-nubank-mel',mel>0?'Em aberto · conferir no aplicativo':'Sem valor pendente registrado');
+ status('bill-status-santander',statementTotal>0?'Fatura do ciclo atual · toque para detalhar':'Sem valor pendente registrado');
 }
-function commitmentNow(todayISO){return monthlyObligations(todayISO).credit}
+function commitmentNow(todayISO){
+ const obligations=monthlyObligations(todayISO);
+ const year=Number(todayISO.slice(0,4)),month=Number(todayISO.slice(5,7)),day=Number(todayISO.slice(8,10));
+ const cycleStart=new Date(year,month-1-(day<=18?1:0),day<=18?18:19);
+ const cycleEnd=new Date(year,month-1+(day<=18?0:1),18);
+ const toISO=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const santanderRows=DATA.filter(r=>r.date>=toISO(cycleStart)&&r.date<=toISO(cycleEnd)&&r.value<0&&N(r.status)==='pendente'&&N(r.pay)==='cartao de credito'&&(N(r.account)==='santander'||N(r.account)==='santander - cartao de credito'));
+ const santanderTotal=santanderRows.reduce((total,r)=>total+Math.round(-r.value*100),0)/100;
+ return Math.round((obligations.nubank+santanderTotal)*100)/100;
+}
 function positionNow(){
  const today=new Date();
  const todayISO=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
