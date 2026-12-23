@@ -8914,7 +8914,7 @@ function monthlyObligations(todayISO){
  const nubankCurrent=Math.max(0,cents(OPEN_CARD_REFERENCE.nubank.amount)+purchaseFor('nubank')-paidFor('nubank'))/100;
  const santanderCurrent=Math.max(0,cents(OPEN_CARD_REFERENCE.santander.amount)+purchaseFor('santander')-paidFor('santander'))/100;
  const futureNubank=amount(cards.filter(r=>cardOf(r)==='nubank'&&r.date>todayISO));
- const futureSantander=amount(cards.filter(r=>cardOf(r)==='santander'&&r.date>todayISO));
+ const futureSantander=amount(DATA.filter(r=>cardOf(r)==='santander'&&r.date>todayISO&&N(r.status)==='pendente'));
  const nubank=Math.round((nubankCurrent+futureNubank)*100)/100;
  const santander=Math.round((santanderCurrent+futureSantander)*100)/100;
  const ledgerNubank=amount(cards.filter(r=>cardOf(r)==='nubank'&&r.date<=todayISO));
