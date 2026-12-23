@@ -536,14 +536,14 @@ let DATA=[
   {
     "date": "2026-12-10",
     "desc": "Assaí Atacadista — Ticket",
-    "value": -497.99,
+    "value": -497.62,
     "account": "Alimentação Coca",
     "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "VR Coca",
     "recordedAt": "2026-12-10",
-    "notes": "Compra registrada no benefício Ticket / VR Coca."
+    "notes": "Compra registrada no benefício Ticket / VR Coca. Valor ajustado para conciliar com o saldo confirmado no aplicativo em 23/12/2026: R$ 0,17 positivo."
   },
   {
     "date": "2026-12-10",
@@ -2256,7 +2256,7 @@ let DATA=[
     "status": "Paga",
     "cat": "Variáveis",
     "sub": "Compras Grandes",
-    "pay": "",
+    "pay": "Pix",
     "paidAt": "2026-12-09"
   },
   {
@@ -2280,7 +2280,7 @@ let DATA=[
     "status": "Paga",
     "cat": "Variáveis",
     "sub": "Compras Grandes",
-    "pay": "",
+    "pay": "Pix",
     "paidAt": "2026-12-09"
   },
   {
@@ -2291,7 +2291,7 @@ let DATA=[
     "status": "Paga",
     "cat": "Variáveis",
     "sub": "Compras Grandes",
-    "pay": "",
+    "pay": "Pix",
     "paidAt": "2026-12-09"
   },
   {
@@ -2557,7 +2557,7 @@ let DATA=[
     "account": "Carteira",
     "status": "Recebido",
     "cat": "Valores Recebidos",
-    "sub": "",
+    "sub": "Pix",
     "pay": "Crédito em conta",
     "recordedAt": "2026-12-02",
     "notes": "Valor recebido de Keila referente à divisão dos gastos de combustível e pedágio da viagem à praia."
@@ -8706,6 +8706,32 @@ let DATA=[
     "pay": "Voucher",
     "paidAt": "2026-12-16",
     "recordedAt": "2026-12-21"
+  },
+  {
+    "date": "2026-12-24",
+    "desc": "Crédito programado VR Coca",
+    "value": 140.94,
+    "account": "Alimentação Coca",
+    "status": "Pendente",
+    "cat": "Renda Extra",
+    "sub": "Bonificação",
+    "pay": "Crédito em benefício",
+    "estimated": true,
+    "recordedAt": "2026-12-23",
+    "notes": "Crédito programado informado pelo usuário; ainda não efetuado pela empresa. Não incluir no saldo atual."
+  },
+  {
+    "date": "2026-12-29",
+    "desc": "Crédito programado VR Coca",
+    "value": 830.03,
+    "account": "Alimentação Coca",
+    "status": "Pendente",
+    "cat": "Renda Extra",
+    "sub": "Bonificação",
+    "pay": "Crédito em benefício",
+    "estimated": true,
+    "recordedAt": "2026-12-23",
+    "notes": "Crédito programado informado pelo usuário; ainda não efetuado pela empresa. Não incluir no saldo atual."
   }
 ];
 const $=id=>document.getElementById(id);
@@ -8722,12 +8748,12 @@ const sum=rows=>rows.reduce((t,r)=>t+r.value,0);
 const actual=(r)=>!r.estimated&&['paga','pago','recebido','recebida'].includes(N(r.status));
 const isBenefitMovement=(r)=>['flash','alimentacao tese','alimentacao coca'].includes(N(r.account))||['voucher','vr coca','credito em beneficio','cartao flash'].includes(N(r.pay));
 
-/* Saldos de benefícios: cada referência é um saldo real do aplicativo em uma data/ponto de corte.
-   Flash: referência após a compra Assaí de 10/12 (R$100,85); movimentos mais recentes ficam antes do lançamento-âncora em DATA.
-   Ticket: referência real de 07/12 (R$497,79); aplicar todos os movimentos efetivos posteriores.
-   Nunca somar previsões nem deduzir novamente compras já incorporadas ao saldo de referência. */
+/* Saldos de benefícios: referências atualizadas conforme conferência direta nos aplicativos.
+   Flash: saldo confirmado de R$854,61 em 23/12/2026; aplicar somente movimentos efetivos posteriores.
+   Ticket: saldo conciliado em R$0,17 positivo após ajuste do último lançamento; créditos programados permanecem pendentes.
+   Nunca somar previsões ao saldo atual. */
 const BENEFIT_BALANCE_REFERENCES={
- flash:{account:'Flash',balance:100.85,asOf:'2026-12-10',anchorDesc:'Assaí Atacadista — Flash'},
+ flash:{account:'Flash',balance:854.61,asOf:'2026-12-23'},
  ticket:{account:'Alimentação Coca',balance:497.79,asOf:'2026-12-07'}
 };
 function benefitCurrentBalance(kind,todayISO){
