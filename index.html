@@ -8811,7 +8811,7 @@ function renderCreditTracker(obligations,todayISO){
  set('bill-itau',obligations.itau);
  status('bill-status-itau',obligations.itau>0?'Compras pendentes registradas':'Sem valor pendente registrado');
  status('bill-status-nubank-mel',obligations.futureNubank>0?'Inclui parcela futura de '+brPositive(obligations.futureNubank):obligations.nubank>0?'Conferida em 14/12 · extrato conciliado':'Sem valor pendente registrado');
- status('bill-status-santander',obligations.santander>0?'Ciclo 19/11–18/12 · referência 05/12':'Sem valor pendente registrado');
+ status('bill-status-santander',obligations.santander>0?'Referência do app 05/12 · inclui compras posteriores':'Sem valor pendente registrado');
 }
 function commitmentNow(todayISO){
  const obligations=monthlyObligations(todayISO);
