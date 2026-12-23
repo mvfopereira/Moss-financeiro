@@ -8505,14 +8505,14 @@ let DATA=[
   {
     "date": "2026-11-30",
     "desc": "Juros/encargos da fatura Santander",
-    "value": -9.93,
+    "value": -11.26,
     "account": "Santander",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Operações Bancárias",
     "sub": "Juros",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-12-05",
-    "notes": "Valor provisório de R$ 9,93 lançado por orientação do usuário como juros/encargos para fechar a conciliação da fatura Santander de dezembro/2026; confirmar no próximo extrato e ajustar se necessário."
+    "notes": "Encargo presumido pelo usuário para conciliação da fatura Santander de dezembro/2026; origem não detalhada pelo banco."
   },
   {
     "date": "2026-12-06",
@@ -8793,6 +8793,18 @@ let DATA=[
     "pay": "Cartão de crédito",
     "recordedAt": "2026-12-23",
     "notes": "Segunda parcela da compra de R$57,00, conforme confirmação do usuário."
+  },
+  {
+    "date": "2026-12-23",
+    "desc": "Tarifa de manutenção da conta Santander",
+    "value": -32.7,
+    "account": "Santander - C.corrente",
+    "status": "Paga",
+    "cat": "Operações Bancárias",
+    "sub": "Operações Bancárias",
+    "pay": "Pix",
+    "recordedAt": "2026-12-23",
+    "notes": "Tarifa de manutenção debitada na conta corrente; usuário informou que fará Pix para cobrir o cheque especial e autorizou marcar como paga."
   }
 ];
 const $=id=>document.getElementById(id);
