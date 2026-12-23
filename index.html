@@ -8790,14 +8790,18 @@ function monthlyObligations(todayISO){
  const payments=CARD_SETTLEMENTS.filter(r=>r.date<=todayISO);
  const paidFor=card=>payments.filter(p=>N(p.card).includes(card)&&p.date>OPEN_CARD_REFERENCE[card].asOf).reduce((v,p)=>v+cents(p.amount),0);
  const purchaseFor=card=>DATA.filter(r=>r.date>OPEN_CARD_REFERENCE[card].asOf&&r.date<=todayISO&&cardOf(r)===card).reduce((v,r)=>v+cents(-r.value),0);
- const nubank=Math.max(0,cents(OPEN_CARD_REFERENCE.nubank.amount)+purchaseFor('nubank')-paidFor('nubank'))/100;
- const santander=Math.max(0,cents(OPEN_CARD_REFERENCE.santander.amount)+purchaseFor('santander')-paidFor('santander'))/100;
- const ledgerNubank=amount(cards.filter(r=>cardOf(r)==='nubank'));
- const ledgerSantander=amount(cards.filter(r=>cardOf(r)==='santander'));
+ const nubankCurrent=Math.max(0,cents(OPEN_CARD_REFERENCE.nubank.amount)+purchaseFor('nubank')-paidFor('nubank'))/100;
+ const santanderCurrent=Math.max(0,cents(OPEN_CARD_REFERENCE.santander.amount)+purchaseFor('santander')-paidFor('santander'))/100;
+ const futureNubank=amount(cards.filter(r=>cardOf(r)==='nubank'&&r.date>todayISO));
+ const futureSantander=amount(cards.filter(r=>cardOf(r)==='santander'&&r.date>todayISO));
+ const nubank=Math.round((nubankCurrent+futureNubank)*100)/100;
+ const santander=Math.round((santanderCurrent+futureSantander)*100)/100;
+ const ledgerNubank=amount(cards.filter(r=>cardOf(r)==='nubank'&&r.date<=todayISO));
+ const ledgerSantander=amount(cards.filter(r=>cardOf(r)==='santander'&&r.date<=todayISO));
  const itau=amount(cards.filter(r=>cardOf(r)==='itau'));
- const ledgerCredit=ledgerNubank+ledgerSantander+itau;
- const offsetN=Math.round((nubank-ledgerNubank)*100)/100,offsetS=Math.round((santander-ledgerSantander)*100)/100;
- return {cards,planned,payments:payments.filter(r=>r.date>OPEN_CARD_REFERENCE.nubank.asOf||r.date>OPEN_CARD_REFERENCE.santander.asOf),credit:Math.round((nubank+santander+itau)*100)/100,other:amount(planned),ledgerCredit,usingReference:true,offsetN,offsetS,nubank,santander,itau};
+ const ledgerCredit=amount(cards);
+ const offsetN=Math.round((nubankCurrent-ledgerNubank)*100)/100,offsetS=Math.round((santanderCurrent-ledgerSantander)*100)/100;
+ return {cards,planned,payments:payments.filter(r=>r.date>OPEN_CARD_REFERENCE.nubank.asOf||r.date>OPEN_CARD_REFERENCE.santander.asOf),credit:Math.round((nubank+santander+itau)*100)/100,other:amount(planned),ledgerCredit,usingReference:true,offsetN,offsetS,nubank,santander,itau,futureNubank,futureSantander};
 }
 function renderCreditTracker(obligations,todayISO){
  const set=(id,value)=>{const el=$(id);if(el)el.textContent=brPositive(value)};
@@ -8806,7 +8810,7 @@ function renderCreditTracker(obligations,todayISO){
  set('bill-santander',obligations.santander);
  set('bill-itau',obligations.itau);
  status('bill-status-itau',obligations.itau>0?'Compras pendentes registradas':'Sem valor pendente registrado');
- status('bill-status-nubank-mel',obligations.nubank>0?'Conferida em 14/12 · extrato conciliado':'Sem valor pendente registrado');
+ status('bill-status-nubank-mel',obligations.futureNubank>0?'Inclui parcela futura de '+brPositive(obligations.futureNubank):obligations.nubank>0?'Conferida em 14/12 · extrato conciliado':'Sem valor pendente registrado');
  status('bill-status-santander',obligations.santander>0?'Ciclo 19/11–18/12 · referência 05/12':'Sem valor pendente registrado');
 }
 function commitmentNow(todayISO){
