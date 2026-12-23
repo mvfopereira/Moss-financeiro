@@ -283,7 +283,7 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
   </article>
   <article class="credit-card santander-card" id="santander-statement-card" role="button" tabindex="0" aria-label="Abrir detalhamento da fatura Santander">
    <div class="credit-card-bank"><div class="credit-bank-logo santander-logo"><img class="santander-mark" src="https://www.santander.com/content/dam/santander-com/es/contenido-paginas/sala-de-comunicaci%C3%B3n/recursos-para-periodistas/logocuadrado-4.png.transform/rendition-sm/image.png" alt="Logo oficial do Banco Santander"/></div><div class="credit-bank-name"><strong>Santander</strong><span>Cartão de crédito</span></div><span class="credit-card-owner">CARTÃO</span></div>
-   <div class="credit-card-content"><div class="credit-card-balance"><span>Total pendente registrado</span><strong id="bill-santander">—</strong><small id="bill-status-santander">—</small></div><div class="credit-card-dates"><div><span>FECHAMENTO</span><strong>Dia 18</strong></div><div><span>VENCIMENTO</span><strong>Dia 25</strong></div></div></div>
+   <div class="credit-card-content"><div class="credit-card-balance"><span>Total pendente registrado</span><strong id="bill-santander">—</strong><small id="bill-status-santander">—</small></div><div class="credit-card-dates"><div><span>FECHAMENTO</span><strong>Dia 16</strong></div><div><span>VENCIMENTO</span><strong>Dia 25</strong></div></div></div>
   </article>
   <article class="credit-card benefit-card flash-benefit-card" id="flash-statement-card" role="button" tabindex="0" aria-label="Abrir detalhamento do benefício Flash">
    <div class="credit-card-bank"><div class="credit-bank-logo benefit-brand-logo flash-logo"><img src="https://flashapp.com.br/hubfs/Menu%20site/logo-flash-menu.svg" alt="Logo oficial Flash"/></div><div class="credit-bank-name"><strong>Flash</strong><span>Benefício alimentação</span></div><span class="credit-card-owner">VOUCHER</span></div>
@@ -8891,7 +8891,7 @@ const CARD_SETTLEMENTS=[
    Contas de origem permanecem distintas no histórico, mesmo com Carteira consolidada. */
 /* Referências dos aplicativos em 07/11/2026; sem alterar despesas individuais. */
 const CARD_REFERENCE={month:'2026-11',asOf:'07/11/2026',nubank:1639.36,santander:206.87,ledgerNubank:1703.92,ledgerSantander:206.86};
-/* Referências conciliadas por cartão: Nubank conferido com extrato em 14/12; Santander mantém última referência informada em 05/12. */
+/* Referências conciliadas por cartão: Nubank conferido com extrato em 14/12; Santander com ciclo fechado em 16/12 e vencimento no dia 25. */
 const OPEN_CARD_REFERENCE={nubank:{asOf:'2026-12-14',amount:3957.79},santander:{asOf:'2026-12-16',amount:767.92}};
 /* Identifica compras lançadas em cada cartão. Cada saldo-base é atualizado a partir da respectiva data de conferência. */
 const cardOf=r=>{
@@ -9227,8 +9227,8 @@ function renderDialog(){
  $('dialog-count').textContent=rows.length+' lançamentos';$('dialog-prev').disabled=true;$('dialog-next').disabled=true;return;
  }if(dialogType==='santander-statement'){
  const now=new Date(),day=now.getDate();
- const start=new Date(now.getFullYear(),now.getMonth()-(day<=18?1:0),day<=18?18:19);
- const end=new Date(now.getFullYear(),now.getMonth()+(day<=18?0:1),18);
+ const start=new Date(now.getFullYear(),now.getMonth()-(day<=16?1:0),day<=16?17:17);
+ const end=new Date(now.getFullYear(),now.getMonth()+(day<=16?0:1),16);
  const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const startISO=iso(start),endISO=iso(end);
  const rows=DATA.filter(r=>r.date>=startISO&&r.date<=endISO&&r.value<0&&N(r.status)==='pendente'&&N(r.pay)==='cartao de credito'&&(N(r.account)==='santander'||N(r.account)==='santander - cartao de credito')).sort((a,b)=>a.date.localeCompare(b.date));
@@ -9239,7 +9239,7 @@ function renderDialog(){
  const monthName=k=>months[Number(k.slice(5,7))-1]+' de '+k.slice(0,4);
  const line=r=>'<tr><td>'+formatDate(r.date)+'</td><td>'+safe(r.desc||'Lançamento sem descrição')+'<div class="subtext">'+safe(r.cat||'')+' / '+safe(r.sub||'')+'</div></td><td class="num">'+brMoney(-r.value)+'</td></tr>';
  $('dialog-subtitle').textContent='Compras de '+formatDate(startISO)+' a '+formatDate(endISO)+'. A data da compra continua vinculada ao seu mês original no painel.';
- $('dialog-content').innerHTML='<div class="statement-summary"><div><span>FATURA EM ABERTO</span><strong>'+brPositive(total)+'</strong><small>Vencimento dia 25 · fechamento dia 18</small></div><div class="statement-months">'+[...monthGroups].sort((a,b)=>a[0].localeCompare(b[0])).map(([m,v])=>'<div><span>'+monthName(m)+'</span><strong>'+brPositive(v/100)+'</strong></div>').join('')+'</div></div><h3 class="statement-section-title">Lançamentos que compõem a fatura</h3><table><thead><tr><th>DATA</th><th>DESCRIÇÃO</th><th>VALOR</th></tr></thead><tbody>'+rows.map(line).join('')+'</tbody></table><p class="statement-note">Este detalhamento é uma visão da fatura do cartão. As despesas continuam registradas no mês em que cada compra foi realizada; o total da fatura não é somado novamente às despesas mensais.</p>';
+ $('dialog-content').innerHTML='<div class="statement-summary"><div><span>FATURA EM ABERTO</span><strong>'+brPositive(total)+'</strong><small>Vencimento dia 25 · fechamento dia 16</small></div><div class="statement-months">'+[...monthGroups].sort((a,b)=>a[0].localeCompare(b[0])).map(([m,v])=>'<div><span>'+monthName(m)+'</span><strong>'+brPositive(v/100)+'</strong></div>').join('')+'</div></div><h3 class="statement-section-title">Lançamentos que compõem a fatura</h3><table><thead><tr><th>DATA</th><th>DESCRIÇÃO</th><th>VALOR</th></tr></thead><tbody>'+rows.map(line).join('')+'</tbody></table><p class="statement-note">Este detalhamento é uma visão da fatura do cartão. As despesas continuam registradas no mês em que cada compra foi realizada; o total da fatura não é somado novamente às despesas mensais.</p>';
  $('dialog-count').textContent=rows.length+' lançamentos · '+startISO+' a '+endISO;$('dialog-prev').disabled=true;$('dialog-next').disabled=true;return;
  }if(['nubank-statement','flash-statement','ticket-statement'].includes(dialogType)){
  const now=new Date(),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
