@@ -9215,7 +9215,7 @@ function renderReserves(total){
 }
 function renderExpectedIncomeDetails(position){
  const today=new Date();const todayISO=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
- const rows=DATA.filter(r=>r.value>0&&N(r.status)==='pendente'&&r.date.slice(0,7)===todayISO.slice(0,7)&&r.date>=todayISO).sort((a,b)=>a.date.localeCompare(b.date));
+ const rows=DATA.filter(r=>r.value>0&&N(r.status)==='pendente'&&r.date.slice(0,7)===todayISO.slice(0,7)&&r.date>=todayISO&&!['flash','alimentacao tese'].includes(N(r.account))&&N(r.pay)!=='cartao flash').sort((a,b)=>a.date.localeCompare(b.date));
  const list=rows.map(r=>'<div class="obligation-item"><div><b>'+safe(r.desc||'Receita prevista')+'</b><small>Previsto para '+positionDate(r.date)+' · '+safe(r.account||'Conta a definir')+'</small></div><strong>'+brPositive(r.value)+'</strong></div>').join('');
   const flashBalance=benefitCurrentBalance('flash',todayISO);
   const flashLine=flashBalance!==null?'<div class="obligation-item"><div><b>Flash · benefício já disponível</b><small>Saldo atual informado · fora do saldo bancário e do disponível projetado</small></div><strong>'+brPositive(flashBalance)+'</strong></div>':'';
