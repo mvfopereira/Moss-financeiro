@@ -62,3 +62,10 @@ Esta rotina é obrigatória sempre que o usuário disser, de forma explícita, q
 - Considerar Paga por padrão somente quando o usuário informar que já pagou; caso contrário, não presumir quitação.
 - Evitar duplicidades e manter benefícios (Flash e Ticket/VR Coca) separados dos saldos bancários.
 - Diferenciar sempre fatos confirmados, estimativas, projeções e valores ainda não conciliados.
+
+## Regra obrigatória para toda publicação do painel
+- Sempre que qualquer alteração for publicada no repositório (especialmente em `index.html`), a indicação visível de “Atualizado em” deve exibir **data, hora e minutos** da publicação, no formato `dd/mm/aaaa, HH:mm`.
+- O horário deve ser convertido para o fuso **America/Sao_Paulo (horário de Brasília)**. Não exibir somente a data.
+- A informação deve refletir o timestamp real do commit/publicação mais recente do arquivo no GitHub, consultado automaticamente; não preencher manualmente com horário aproximado nem usar o horário atual do navegador como se fosse o horário da publicação.
+- Preservar a atualização automática já implementada no painel e garantir que o texto visível mostre data + hora + minutos. O tooltip também deve identificar o horário de Brasília.
+- Esta regra é permanente: aplicar e conferir em **toda publicação futura**, sem esperar o usuário pedir novamente. Antes de concluir, verificar que o código publicado mantém essa exibição.
