@@ -9049,7 +9049,7 @@ function positionNow(){
  const plannedCommitments=obligations.other;
  const reserved=RESERVES.reduce((total,reserve)=>total+Math.round(reserve.amount*100),0)/100;
  const free=Math.round((accounts-commitments-plannedCommitments-reserved)*100)/100;
- const pendingIncome=DATA.filter(r=>r.value>0&&N(r.status)==='pendente'&&r.date.slice(0,7)===todayISO.slice(0,7));
+ const pendingIncome=DATA.filter(r=>r.value>0&&N(r.status)==='pendente'&&r.date.slice(0,7)===todayISO.slice(0,7)&&!isBenefitMovement(r));
  const pendingFuture=pendingIncome.filter(r=>r.date>=todayISO),pendingPast=pendingIncome.filter(r=>r.date<todayISO);
  const amountIncome=items=>items.reduce((v,r)=>v+Math.round(r.value*100),0)/100;
  const expectedIncome=amountIncome(pendingFuture),overdueIncome=amountIncome(pendingPast),projectedFree=Math.round((free+expectedIncome)*100)/100;
