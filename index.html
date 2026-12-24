@@ -9363,7 +9363,8 @@ bindStatementCard('flash-statement-card','flash-statement');
 bindStatementCard('ticket-statement-card','ticket-statement');
 init();
 
-/* Atualização automática da data a partir da última publicação do HTML no GitHub.
+/* Atualização automática da data e hora (HH:mm) da última publicação do HTML no GitHub.
+   Regra permanente: exibir data, hora e minutos no fuso America/Sao_Paulo.
    Em caso de indisponibilidade, mantém a data registrada nesta versão. */
 (function updatePublicationDate(){
  const display=document.getElementById('published-date');
