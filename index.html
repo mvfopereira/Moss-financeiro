@@ -9504,16 +9504,17 @@ function projectFamilyCashflow(lastMonthKey,purchaseSchedule){
  const rows=[];let balance=Number(position.projectedFree)||0;
  for(let index=startIndex;index<=lastIndex;index++){
   const year=Math.floor(index/12),month=index%12+1,key=year+'-'+String(month).padStart(2,'0');
+  let income=0,baseline=0,contracted=0;
   if(key!==currentKey){
-   const income=MONTHLY_INCOME_FORECAST.reduce((t,r)=>t+Number(r.amount||0),0);
-   const baseline=monthlyBase;
-   const contracted=DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&r.value<0&&N(r.status)==='pendente'&&!isFlexibleForecastExpense(r))
+   income=MONTHLY_INCOME_FORECAST.reduce((t,r)=>t+Number(r.amount||0),0);
+   baseline=monthlyBase;
+   contracted=DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&r.value<0&&N(r.status)==='pendente'&&!isFlexibleForecastExpense(r))
     .reduce((t,r)=>t+Math.round(Math.abs(Number(r.value)||0)*100),0)/100;
    balance=Math.round((balance+income-baseline-contracted)*100)/100;
   }
   const purchase=Math.round((Number(purchaseSchedule&&purchaseSchedule[key])||0)*100)/100;
   const before=balance,after=Math.round((before-purchase)*100)/100;
-  rows.push({key,label:monthLabelFromKey(key),before,purchase,after});
+  rows.push({key,label:monthLabelFromKey(key),income,baseline,contracted,before,purchase,after});
   balance=after;
  }
  return rows;
@@ -9852,7 +9853,7 @@ bindStatementCard('ticket-statement-card','ticket-statement');
   const lastMonth=Object.keys(purchaseSchedule).sort().slice(-1)[0],projection=projectFamilyCashflow(lastMonth,purchaseSchedule);
   const failing=projection.filter(r=>r.after<0),allFit=failing.length===0,firstRow=projection.find(r=>r.key===startMonth);
   const monthLabel=d=>new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(d);
-  const schedule=projection.map(r=>'<div class="simulation-reference-row"><span>'+r.label+(r.purchase>0?' · parcela':' · fluxo previsto')+'</span><strong>'+money(r.after)+'</strong></div><div class="simulation-reference-row" style="font-size:11px;color:#748176"><span>Antes da compra'+(r.purchase>0?' · impacto '+money(r.purchase):'')+'</span><span>'+(r.after>=0?'CABE':'FALTA')+'</span></div>').join('');
+  const schedule=projection.map(r=>'<div class="simulation-reference-row"><span>'+r.label+(r.purchase>0?' · parcela':' · fluxo previsto')+'</span><strong>'+money(r.after)+'</strong></div><div class="simulation-reference-row" style="font-size:11px;color:#748176"><span>Renda prevista: '+money(r.income)+' · orçamento: '+money(r.baseline)+' · contratos: '+money(r.contracted)+'</span><span>'+(r.purchase>0?'Compra: '+money(r.purchase):'Sem parcela')+'</span></div><div class="simulation-reference-row" style="font-size:11px;color:#748176"><span>Saldo antes da compra: '+money(r.before)+'</span><span>'+(r.after>=0?'CABE':'FALTA')+'</span></div>').join('');
   const verdict=allFit?'Compra comportável no horizonte simulado':failing.length+' mês(es) com saldo projetado negativo';
   const explanation=allFit?'Com as premissas conservadoras cadastradas, o saldo permanece não negativo em todos os meses exibidos, inclusive após as parcelas.':'A projeção indica saldo negativo em '+failing.map(r=>r.label).join(', ')+'. O primeiro mês crítico é '+failing[0].label+'. Não foram consideradas comissões, aluguel recebido nem benefícios como dinheiro disponível.';
   const refsTotal=MONTHLY_REFERENCE.reduce((t,r)=>t+Number(r.amount||0),0);
