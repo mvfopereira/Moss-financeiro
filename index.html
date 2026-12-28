@@ -238,6 +238,11 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
  #category-panel .donut-graphic{width:clamp(112px,39vw,145px)}
  #category-panel .category-item{font-size:10px}
 }
+
+/* Simulador de compras */
+.simulate-open{display:inline-flex;align-items:center;gap:8px;align-self:center;border:1px solid #d8e6d5;border-radius:13px;padding:11px 15px;background:linear-gradient(135deg,#0c7654,#064b38);color:#fff;font-weight:750;font-size:12px;box-shadow:0 7px 18px #064b3828;white-space:nowrap}.simulate-open span{font-size:18px;line-height:12px;color:#f1d29a}.simulate-open:hover,.simulation-run:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.simulation-overlay{position:fixed;inset:0;z-index:1000;background:rgba(5,28,21,.64);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}.simulation-overlay.open{display:flex}.simulation-dialog{width:min(100%,590px);max-height:min(92dvh,850px);overflow:auto;border:1px solid #fff;border-radius:25px;background:linear-gradient(145deg,#fffdf8,#f4f2e9);box-shadow:0 28px 90px #001d1680;padding:25px;color:#17342a}.simulation-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.simulation-eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:850;color:#a27a3b}.simulation-head h2{font-size:25px;letter-spacing:-.8px;margin:6px 0 4px}.simulation-head p{font-size:12px;color:#68756c;margin:0}.simulation-close{width:36px;height:36px;border:1px solid #e0e7dc;border-radius:50%;background:#fff;color:#345344;font-size:24px;line-height:1}.simulation-form{margin-top:22px;padding:18px;border-radius:18px;background:#f0f3eb;border:1px solid #e0e8dc}.simulation-form label{display:block;font-size:11px;font-weight:800;color:#385346;margin-bottom:7px}.simulation-form input,.simulation-form select{width:100%;height:44px;border:1px solid #d6e0d4;border-radius:11px;background:#fff;padding:0 12px;color:#18372d;font-size:14px;outline:none}.simulation-form input:focus,.simulation-form select:focus{border-color:#4c9a72;box-shadow:0 0 0 3px #4c9a7220}.simulation-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.simulation-run{width:100%;margin-top:17px;height:46px;border:0;border-radius:12px;background:linear-gradient(110deg,#0d7955,#064c39);color:#fff;font-size:13px;font-weight:800;box-shadow:0 7px 17px #0b674328;transition:.2s}.simulation-run span{font-size:18px;margin-left:6px}.simulation-result{margin-top:16px}.simulation-empty{display:grid;justify-items:center;text-align:center;padding:23px 12px;color:#68786d}.simulation-empty span{font-size:24px;color:#b38b4a}.simulation-empty strong{font-size:13px;color:#355344;margin-top:7px}.simulation-empty small{font-size:11px;margin-top:4px}.simulation-score{padding:17px;border-radius:17px;background:#fff;border:1px solid #e4e9df;box-shadow:0 5px 15px #1a3a2810}.simulation-score.good{border-color:#a8d4b4;background:linear-gradient(140deg,#f5fff6,#fff)}.simulation-score.bad{border-color:#e7c2a9;background:linear-gradient(140deg,#fff8f1,#fff)}.simulation-verdict{display:flex;justify-content:space-between;gap:12px;align-items:center}.simulation-verdict strong{font-size:17px;letter-spacing:-.3px}.simulation-verdict span{font-size:10px;font-weight:850;letter-spacing:.7px;padding:7px 10px;border-radius:100px;background:#e5f4e8;color:#17633e}.simulation-score.bad .simulation-verdict span{background:#fff0e4;color:#9a4a27}.simulation-item-name{font-size:11px;color:#647268;margin-top:5px}.simulation-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.simulation-metric{background:#f3f5ef;border-radius:11px;padding:10px}.simulation-metric small{display:block;font-size:9px;color:#728076;line-height:1.3}.simulation-metric strong{display:block;font-size:14px;color:#1b4938;margin-top:4px;white-space:nowrap}.simulation-bar{height:9px;border-radius:20px;background:#e6ebe3;overflow:hidden;margin-top:15px}.simulation-bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#2a9b6d,#8bbd74)}.simulation-score.bad .simulation-bar span{background:linear-gradient(90deg,#d48a48,#b74c3c)}.simulation-explanation{font-size:11px;line-height:1.55;color:#5e6d63;margin:12px 0 0}.simulation-footnote{font-size:10px;line-height:1.5;color:#7a8179;margin:14px 3px 0}.simulation-reference{margin-top:12px;border-top:1px solid #e7e9e1;padding-top:11px;font-size:10px;color:#68756c}.simulation-reference strong{color:#365345}
+@media(max-width:700px){.topbar{flex-wrap:wrap}.simulate-open{order:3;margin:4px 0 8px;width:100%;justify-content:center}.simulation-dialog{padding:19px;border-radius:21px}.simulation-head h2{font-size:22px}.simulation-fields{gap:9px}.simulation-metric strong{font-size:12px}}
 </style></head>
 <body><svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -280,7 +285,7 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 </aside>
 <main class="main">
 <svg class="header-leaf" viewBox="0 0 220 160" aria-hidden="true"><defs><linearGradient id="topLeaf" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#3e7c2e" stop-opacity=".16"/><stop offset=".7" stop-color="#79a33e" stop-opacity=".75"/><stop offset="1" stop-color="#b0c767" stop-opacity=".3"/></linearGradient></defs><path d="M205-15Q135 8 123 84Q205 71 205-15Z" fill="url(#topLeaf)"/><path d="M215 18Q143 37 141 114Q214 100 215 18Z" fill="url(#topLeaf)"/><path d="M133-4Q76 13 81 79Q151 65 133-4Z" fill="url(#topLeaf)"/><path d="M205-15Q177 43 123 84M215 18Q192 73 141 114M133-4Q109 35 81 79" fill="none" stroke="#4e783c" stroke-width=".9" stroke-opacity=".35"/></svg>
-<header class="topbar"><div class="topbar-title"><div class="topbar-title-row"><h1>Olá, <strong>Família Pereira!</strong></h1><div class="theme-toggle" role="group" aria-label="Aparência do painel"><button id="light" class="active" aria-label="Modo claro" title="Modo claro" aria-pressed="true"><svg stroke="currentColor" fill="none" stroke-width="1.7"><use href="#ico-sun"/></svg></button><button id="dark" aria-label="Modo escuro" title="Modo escuro" aria-pressed="false"><svg stroke="currentColor" fill="none" stroke-width="1.8"><use href="#ico-moon"/></svg></button></div><button id="sections-master-toggle" class="sections-master-toggle" type="button" aria-label="Recolher todas as seções" aria-expanded="true" title="Recolher todas as seções"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5-4 5 4M5 13l5 4 5-4"/></svg></button></div><p>Aqui está o panorama das suas finanças.</p></div><div class="top-right"><div class="update-status" title="Data da publicação mais recente do painel"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ico-refresh"/></svg><span>Atualizado em: <strong id="published-date">05/12/2026</strong></span></div></div></header>
+<header class="topbar"><div class="topbar-title"><div class="topbar-title-row"><h1>Olá, <strong>Família Pereira!</strong></h1><div class="theme-toggle" role="group" aria-label="Aparência do painel"><button id="light" class="active" aria-label="Modo claro" title="Modo claro" aria-pressed="true"><svg stroke="currentColor" fill="none" stroke-width="1.7"><use href="#ico-sun"/></svg></button><button id="dark" aria-label="Modo escuro" title="Modo escuro" aria-pressed="false"><svg stroke="currentColor" fill="none" stroke-width="1.8"><use href="#ico-moon"/></svg></button></div><button id="sections-master-toggle" class="sections-master-toggle" type="button" aria-label="Recolher todas as seções" aria-expanded="true" title="Recolher todas as seções"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5-4 5 4M5 13l5 4 5-4"/></svg></button></div><p>Aqui está o panorama das suas finanças.</p></div><div class="top-right"><div class="update-status" title="Data da publicação mais recente do painel"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ico-refresh"/></svg><span>Atualizado em: <strong id="published-date">05/12/2026</strong></span></div></div><button class="simulate-open" id="simulate-open" type="button"><span aria-hidden="true">＋</span> Simular compra</button></header>
 <section class="filters" aria-label="Filtros do dashboard"><div class="filter"><label for="year">Ano</label><div class="control"><select id="year"></select></div></div><div class="filter"><label for="month">Mês</label><div class="control"><select id="month"></select></div></div><div class="filter"><label for="type">Tipo</label><div class="control"><select id="type"><option value="all">Receitas e despesas</option><option value="income">Receitas</option><option value="expense">Despesas</option></select></div></div><div class="filter"><label for="category">Categoria</label><div class="control"><select id="category"><option value="all">Todas</option></select></div></div><div class="filter"><label for="subcategory">Subcategoria</label><div class="control"><select id="subcategory"><option value="all">Todas</option></select></div></div><div class="filter"><label for="status">Situação</label><div class="control"><select id="status"><option value="all">Todas</option></select></div></div><div class="filter search-filter"><svg fill="none" stroke="currentColor" stroke-width="1.6"><use href="#ico-search"/></svg><div class="search-text"><label for="search">Busca inteligente</label><div class="control"><input id="search" placeholder="Descrição, categoria ou subcategoria" autocomplete="off" spellcheck="false"/></div></div><button id="clear" class="filter-reset" title="Limpar filtros" aria-label="Limpar filtros">Limpar</button></div></section>
 <section class="kpis" aria-label="Resumo financeiro">
 <div class="kpi income" id="income-card" tabindex="0"><div class="kpi-head"><span class="mini-icon"><svg stroke="currentColor" fill="none" stroke-width="1.8"><use href="#ico-arrow-up"/></svg></span><span class="kpi-label">Receitas do período</span></div><div class="number" id="income">—</div><div class="kpi-note" id="income-note"></div><div class="bars-decor" aria-hidden="true"><i style="--bar-h:30%"></i><i style="--bar-h:50%"></i><i style="--bar-h:67%"></i><i style="--bar-h:83%"></i><i style="--bar-h:96%"></i></div></div>
@@ -328,9 +333,21 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 </main></div>
 <button class="tooltip-close" id="tooltip-dismiss" aria-label="Fechar detalhes"></button><div class="hovercard" id="hovercard" role="tooltip" aria-live="polite"></div>
 <div class="overlay" id="overlay" aria-hidden="true"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-header"><div><h2 id="dialog-title">Lançamentos</h2><p class="subtext" id="dialog-subtitle"></p></div><button class="close-dialog" id="dialog-close" aria-label="Fechar">×</button></div><div id="dialog-content"></div><div class="dialog-tools"><span class="subtext" id="dialog-count"></span><span><button id="dialog-prev">Anterior</button> <button id="dialog-next">Próxima</button></span></div></div></div>
-<div class="monthly-overlay" id="monthly-overlay" aria-hidden="true"><section class="monthly-dialog" role="dialog" aria-modal="true" aria-labelledby="monthly-title"><div class="monthly-head"><div><h2 id="monthly-title">Fechamento mensal</h2><p>Uma visão consolidada do mês escolhido, sem alterar os filtros do painel.</p></div><button class="monthly-close" id="monthly-close" aria-label="Fechar relatório">×</button></div><div class="monthly-actions"><label for="monthly-period">Mês do relatório</label><select id="monthly-period"></select></div><div id="monthly-report-content"><div class="monthly-empty">Selecione um mês para visualizar o fechamento.</div></div></section></div>
+<div class="simulation-overlay" id="simulation-overlay" aria-hidden="true">
+ <section class="simulation-dialog" role="dialog" aria-modal="true" aria-labelledby="simulation-title">
+  <div class="simulation-head"><div><span class="simulation-eyebrow">PLANEJAMENTO · SEM LANÇAMENTO</span><h2 id="simulation-title">Simular uma compra</h2><p>Veja o impacto no orçamento antes de assumir a compra.</p></div><button class="simulation-close" id="simulation-close" aria-label="Fechar simulador">×</button></div>
+  <div class="simulation-form">
+   <label for="sim-item">O que você pretende comprar?</label><input id="sim-item" type="text" maxlength="90" placeholder="Ex.: Air fryer, mesa, eletrodoméstico" autocomplete="off"/>
+   <div class="simulation-fields"><div><label for="sim-value">Valor total (R$)</label><input id="sim-value" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="400,00"/></div><div><label for="sim-installments">Quantidade de parcelas</label><select id="sim-installments"><option value="1">À vista (1x)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option><option value="13">13x</option><option value="14">14x</option><option value="15">15x</option><option value="16">16x</option><option value="17">17x</option><option value="18">18x</option><option value="19">19x</option><option value="20">20x</option><option value="21">21x</option><option value="22">22x</option><option value="23">23x</option><option value="24">24x</option></select></div></div>
+   <button class="simulation-run" id="simulation-run" type="button">Simular agora <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="simulation-result" id="simulation-result" aria-live="polite"><div class="simulation-empty"><span>✦</span><strong>Sua simulação aparecerá aqui</strong><small>Preencha o item, o valor e as parcelas para avaliar o impacto.</small></div></div>
+  <p class="simulation-footnote">A simulação não cria lançamentos nem altera saldos. A avaliação usa o disponível projetado atual e não presume receitas ou despesas futuras ainda não registradas.</p>
+ </section>
+</div><div class="monthly-overlay" id="monthly-overlay" aria-hidden="true"><section class="monthly-dialog" role="dialog" aria-modal="true" aria-labelledby="monthly-title"><div class="monthly-head"><div><h2 id="monthly-title">Fechamento mensal</h2><p>Uma visão consolidada do mês escolhido, sem alterar os filtros do painel.</p></div><button class="monthly-close" id="monthly-close" aria-label="Fechar relatório">×</button></div><div class="monthly-actions"><label for="monthly-period">Mês do relatório</label><select id="monthly-period"></select></div><div id="monthly-report-content"><div class="monthly-empty">Selecione um mês para visualizar o fechamento.</div></div></section></div>
 <script>
-let DATA=[
+let DATA=
+[
   {
     "date": "2026-12-27",
     "desc": "Doces Yas",
@@ -2066,7 +2083,7 @@ let DATA=[
     "desc": "Dois kits de perfumes — presente professoras",
     "value": -140,
     "account": "Carteira",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Presentes",
     "pay": "Pix",
@@ -2089,7 +2106,7 @@ let DATA=[
     "desc": "Crédito programado VR Coca",
     "value": 140.94,
     "account": "Alimentação Coca",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Renda Extra",
     "sub": "Bonificação",
     "pay": "Crédito em benefício",
@@ -2751,7 +2768,7 @@ let DATA=[
     "desc": "Licenciamento Carro",
     "value": -175,
     "account": "Carteira",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Licenciamento",
     "pay": "Pix"
@@ -3445,7 +3462,7 @@ let DATA=[
     "cat": "Variáveis",
     "sub": "Reparo Automóveis",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-08",
     "purchaseGroup": "Mercado Livre — compra conjunta 08/11/2026",
@@ -3468,7 +3485,7 @@ let DATA=[
     "desc": "Drogal Ribeirão (2/3)",
     "value": -50.11,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Saúde/Farmácia",
     "pay": "Cartão de crédito"
@@ -3490,7 +3507,7 @@ let DATA=[
     "desc": "Corte de cabelo",
     "value": -60,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": "Cartão de crédito",
@@ -3513,7 +3530,7 @@ let DATA=[
     "desc": "Fraldas — iFood",
     "value": -175.79,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Fralda",
     "pay": "Cartão de crédito",
@@ -3534,7 +3551,7 @@ let DATA=[
     "desc": "Ramavi Perfumaria (2/2)",
     "value": -33.16,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -3616,7 +3633,7 @@ let DATA=[
     "desc": "Pão — Posto Santa Adélia",
     "value": -6,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -3640,7 +3657,7 @@ let DATA=[
     "value": -7.23,
     "sub": "Supermercado",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-27"
@@ -3651,7 +3668,7 @@ let DATA=[
     "value": -30,
     "sub": "Transporte/Combustível",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-27"
@@ -3686,7 +3703,7 @@ let DATA=[
     "value": -9.6,
     "sub": "Transporte/Combustível",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-27"
@@ -3696,7 +3713,7 @@ let DATA=[
     "desc": "YouTube",
     "value": -26.9,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Streaming/Assinaturas",
     "pay": "Cartão de crédito",
@@ -3708,7 +3725,7 @@ let DATA=[
     "value": -9.6,
     "sub": "Transporte/Combustível",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-27"
@@ -3752,7 +3769,7 @@ let DATA=[
     "desc": "Pão",
     "value": -10.11,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -3764,7 +3781,7 @@ let DATA=[
     "desc": "Pão — café da manhã",
     "value": -12.53,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -3775,7 +3792,7 @@ let DATA=[
     "desc": "Supermercado",
     "value": -179.28,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -3786,7 +3803,7 @@ let DATA=[
     "desc": "Pão — café da manhã",
     "value": -12,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -3797,7 +3814,7 @@ let DATA=[
     "desc": "Reservatório de água com tampa — carro",
     "value": -69.49,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Reparo Automóveis",
     "pay": "Cartão de crédito",
@@ -3859,7 +3876,7 @@ let DATA=[
     "desc": "Anticoncepcional (3/3)",
     "value": -41.55,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Saúde/Farmácia",
     "pay": "Cartão de crédito"
@@ -3893,7 +3910,7 @@ let DATA=[
     "desc": "Alimentação — praia",
     "value": -200,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Viagem",
     "pay": "Cartão de crédito",
@@ -3904,7 +3921,7 @@ let DATA=[
     "desc": "Supermercado — praia",
     "value": -167.31,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -3915,7 +3932,7 @@ let DATA=[
     "desc": "Pastel — praia",
     "value": -22,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Passeios",
     "pay": "Cartão de crédito",
@@ -3938,7 +3955,7 @@ let DATA=[
     "desc": "Shein - Maio Praia Milena 2/2 - praia",
     "value": -67.9,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Mel",
     "pay": "Cartão de crédito"
@@ -3948,7 +3965,7 @@ let DATA=[
     "desc": "Fraldas — iFood (NuPay crédito)",
     "value": -55.89,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Fralda",
     "pay": "Cartão de crédito",
@@ -3995,7 +4012,7 @@ let DATA=[
     "desc": "Mercado*mercadolivre 6/6 - Headphone",
     "value": -43.45,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": "Cartão de crédito"
@@ -4018,7 +4035,7 @@ let DATA=[
     "desc": "Sorveteria Cremoso",
     "value": -50,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Passeios",
     "pay": "Cartão de crédito",
@@ -4029,7 +4046,7 @@ let DATA=[
     "desc": "Lanche Katchugui",
     "value": -105.7,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Passeios",
     "pay": "Cartão de crédito",
@@ -4054,7 +4071,7 @@ let DATA=[
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-18"
   },
@@ -4063,7 +4080,7 @@ let DATA=[
     "desc": "Combustível — Abastece Aí",
     "value": -100,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Cartão de crédito",
@@ -4074,7 +4091,7 @@ let DATA=[
     "desc": "Telefone Vivo",
     "value": -49,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Plano Celular",
     "pay": "Cartão de crédito",
@@ -4085,7 +4102,7 @@ let DATA=[
     "desc": "ChatGPT",
     "value": -43.05,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Educação",
     "pay": "Cartão de crédito",
@@ -4098,7 +4115,7 @@ let DATA=[
     "cat": "Extras",
     "sub": "Compras Gerais",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-18"
   },
@@ -4109,7 +4126,7 @@ let DATA=[
     "cat": "Variáveis",
     "sub": "Supermercado",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-18"
   },
@@ -4120,7 +4137,7 @@ let DATA=[
     "cat": "Fixas",
     "sub": "Manutenção residencial",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-18"
   },
@@ -4131,7 +4148,7 @@ let DATA=[
     "cat": "Extras",
     "sub": "Compras Mel",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-18"
   },
@@ -4142,7 +4159,7 @@ let DATA=[
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-18"
   },
@@ -4151,7 +4168,7 @@ let DATA=[
     "desc": "Restaurante Mundo Árabe",
     "value": -135.96,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Passeios",
     "pay": "Cartão de crédito",
@@ -4173,7 +4190,7 @@ let DATA=[
     "desc": "Savegnago",
     "value": -51.83,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -4206,7 +4223,7 @@ let DATA=[
     "desc": "Hotmart Pós Graduação 14/24",
     "value": -260,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Educação",
     "pay": "Cartão de crédito"
@@ -4216,7 +4233,7 @@ let DATA=[
     "desc": "Pão",
     "value": -7.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -4227,7 +4244,7 @@ let DATA=[
     "desc": "Esfirras",
     "value": -22.47,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Delivery",
     "pay": "Cartão de crédito",
@@ -4238,7 +4255,7 @@ let DATA=[
     "desc": "Borracha do portão",
     "value": -16,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Manutenção residencial",
     "pay": "Cartão de crédito",
@@ -4317,7 +4334,7 @@ let DATA=[
     "desc": "Combustível carro",
     "value": -50,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Cartão de crédito",
@@ -4339,7 +4356,7 @@ let DATA=[
     "desc": "Óleo para carro",
     "value": -46,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Reparo Automóveis",
     "pay": "Cartão de crédito",
@@ -4350,7 +4367,7 @@ let DATA=[
     "desc": "Mesinha para carro - praia",
     "value": -76.5,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -4385,7 +4402,7 @@ let DATA=[
     "desc": "Esfirras",
     "value": -28.47,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Delivery",
     "pay": "Cartão de crédito",
@@ -4396,7 +4413,7 @@ let DATA=[
     "desc": "Corte de cabelo",
     "value": -60,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": "Cartão de crédito",
@@ -4418,7 +4435,7 @@ let DATA=[
     "desc": "Massinha Milena",
     "value": -5.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -4429,7 +4446,7 @@ let DATA=[
     "desc": "Bolsa de mão viagem - praia",
     "value": -55.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -4440,7 +4457,7 @@ let DATA=[
     "desc": "Internet",
     "value": -99.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Internet",
     "pay": "Cartão de crédito",
@@ -4490,7 +4507,7 @@ let DATA=[
     "desc": "Remendo para tênis",
     "value": -12.87,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": "Cartão de crédito",
@@ -4501,7 +4518,7 @@ let DATA=[
     "desc": "Suporte de cabeça do bebê - praia",
     "value": -34.49,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -4514,7 +4531,7 @@ let DATA=[
     "cat": "Variáveis",
     "sub": "Reparo Automóveis",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-08",
     "purchaseGroup": "Mercado Livre — compra conjunta 08/11/2026",
@@ -4527,7 +4544,7 @@ let DATA=[
     "cat": "Variáveis",
     "sub": "Reparo Automóveis",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-08",
     "purchaseGroup": "Mercado Livre — compra conjunta 08/11/2026",
@@ -4540,7 +4557,7 @@ let DATA=[
     "cat": "Extras",
     "sub": "Compras Mel",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-08",
     "purchaseGroup": "Mercado Livre — compra conjunta 08/11/2026",
@@ -4551,7 +4568,7 @@ let DATA=[
     "desc": "Escova de dente e Cif",
     "value": -35.49,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -4562,7 +4579,7 @@ let DATA=[
     "desc": "Fralda para água - praia",
     "value": -20,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Cartão de crédito",
@@ -4573,7 +4590,7 @@ let DATA=[
     "desc": "Capinha iPhone 15",
     "value": -24.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": "Cartão de crédito",
@@ -4584,7 +4601,7 @@ let DATA=[
     "desc": "Guarda-chuva e protetor de sol para porta",
     "value": -54.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -4595,7 +4612,7 @@ let DATA=[
     "desc": "Baldinho castelo - praia",
     "value": -40,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -4617,7 +4634,7 @@ let DATA=[
     "desc": "Lanterna",
     "value": -21.88,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -4650,7 +4667,7 @@ let DATA=[
     "desc": "Amazon Prime",
     "value": -19.9,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Streaming/Assinaturas",
     "pay": "Cartão de crédito",
@@ -4672,7 +4689,7 @@ let DATA=[
     "desc": "Lanche",
     "value": -80,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Delivery",
     "pay": "Cartão de crédito",
@@ -4694,7 +4711,7 @@ let DATA=[
     "desc": "Borelli",
     "value": -33,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Passeios",
     "pay": "Cartão de crédito",
@@ -4727,7 +4744,7 @@ let DATA=[
     "desc": "Sabonete enxofre",
     "value": -9.9,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -4758,7 +4775,7 @@ let DATA=[
     "desc": "Roupas Mel Academia (4/5)",
     "value": -60.38,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Mel",
     "pay": "Cartão de crédito"
@@ -4768,7 +4785,7 @@ let DATA=[
     "desc": "Farmácia — Soro fisiológico",
     "value": -35.49,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Saúde/Farmácia",
     "pay": "Cartão de crédito",
@@ -4779,7 +4796,7 @@ let DATA=[
     "desc": "Fralda + Eno estomacal",
     "value": -95.45,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Saúde/Farmácia",
     "pay": "Cartão de crédito",
@@ -4790,7 +4807,7 @@ let DATA=[
     "desc": "Combustível carro",
     "value": -30,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Cartão de crédito",
@@ -4814,7 +4831,7 @@ let DATA=[
     "cat": "Extras",
     "sub": "Compras Gerais",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-04"
   },
@@ -4825,7 +4842,7 @@ let DATA=[
     "cat": "Extras",
     "sub": "Compras Gerais",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-04"
   },
@@ -4836,7 +4853,7 @@ let DATA=[
     "cat": "Variáveis",
     "sub": "Supermercado",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-04"
   },
@@ -4847,7 +4864,7 @@ let DATA=[
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-04"
   },
@@ -4858,7 +4875,7 @@ let DATA=[
     "cat": "Fixas",
     "sub": "Streaming/Assinaturas",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-04"
   },
@@ -4867,7 +4884,7 @@ let DATA=[
     "desc": "Cópia de chaves",
     "value": -54,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Cartão de crédito",
@@ -4878,7 +4895,7 @@ let DATA=[
     "desc": "Ar Condicionado (5/12)",
     "value": -141.95,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Compras Grandes",
     "pay": "Cartão de crédito"
@@ -4888,7 +4905,7 @@ let DATA=[
     "desc": "Mixer (5/12)",
     "value": -10.59,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Compras Grandes",
     "pay": "Cartão de crédito"
@@ -4923,7 +4940,7 @@ let DATA=[
     "cat": "Fixas",
     "sub": "Streaming/Assinaturas",
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "pay": "Cartão de crédito",
     "recordedAt": "2026-11-04"
   },
@@ -4953,7 +4970,7 @@ let DATA=[
     "desc": "Óculos RP - Marcus (2/3)",
     "value": -190,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Compras Grandes",
     "pay": "Cartão de crédito"
@@ -4963,7 +4980,7 @@ let DATA=[
     "desc": "Óculos RP - Mel (2/3)",
     "value": -113.33,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Compras Grandes",
     "pay": "Cartão de crédito"
@@ -4984,7 +5001,7 @@ let DATA=[
     "desc": "Farmácia",
     "value": -54.97,
     "account": "Santander",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Saúde/Farmácia",
     "pay": "Cartão de crédito",
@@ -4995,7 +5012,7 @@ let DATA=[
     "desc": "Combustível Carro",
     "value": -30,
     "account": "Santander",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Cartão de crédito",
@@ -5061,7 +5078,7 @@ let DATA=[
     "desc": "Lilu Store (2/3)",
     "value": -76.6,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Mel",
     "pay": "Cartão de crédito"
@@ -5071,7 +5088,7 @@ let DATA=[
     "desc": "Roto Roto Art Esportivo (2/5)",
     "value": -48,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Mel",
     "pay": "Cartão de crédito"
@@ -5091,7 +5108,7 @@ let DATA=[
     "desc": "Compras Mel — parcela 1/3",
     "value": -73.27,
     "account": "Santander",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Mel",
     "pay": "Cartão de crédito"
@@ -5112,7 +5129,7 @@ let DATA=[
     "desc": "Drogão Super",
     "value": -37.45,
     "account": "Santander",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Saúde/Farmácia",
     "pay": "Cartão de crédito"
@@ -5122,7 +5139,7 @@ let DATA=[
     "desc": "Drogal Ribeirão",
     "value": -11.17,
     "account": "Santander",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Saúde/Farmácia",
     "pay": "Cartão de crédito"
@@ -5132,7 +5149,7 @@ let DATA=[
     "desc": "Shampoo Carro",
     "value": -20.98,
     "account": "Santander - C.corrente",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": ""
@@ -5142,7 +5159,7 @@ let DATA=[
     "desc": "Juros Atraso Do Ultimo Mes",
     "value": -58.73,
     "account": "Santander - C.corrente",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Operações Bancárias",
     "sub": "Juros",
     "pay": "Cartão de crédito"
@@ -5486,7 +5503,7 @@ let DATA=[
     "desc": "Fraldas iFood",
     "value": -75.91,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Fralda",
     "pay": ""
@@ -5496,7 +5513,7 @@ let DATA=[
     "desc": "Sabonetes Milena",
     "value": -13.9,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": ""
@@ -5571,7 +5588,7 @@ let DATA=[
     "desc": "Tapetes",
     "value": -21.88,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": ""
@@ -5581,7 +5598,7 @@ let DATA=[
     "desc": "Controles Portão",
     "value": -29.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": ""
@@ -5601,7 +5618,7 @@ let DATA=[
     "desc": "Savegnago",
     "value": -84.94,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": ""
@@ -5611,7 +5628,7 @@ let DATA=[
     "desc": "Mercado*mercadolivre 5/6 - Headphone",
     "value": -43.45,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": ""
@@ -5676,7 +5693,7 @@ let DATA=[
     "desc": "Hotmart Pós Graduação 13/24",
     "value": -260,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Educação",
     "pay": "Débito"
@@ -5686,7 +5703,7 @@ let DATA=[
     "desc": "Assaí Atacadista",
     "value": -94.4,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Débito"
@@ -5696,7 +5713,7 @@ let DATA=[
     "desc": "Shopee Garrafinhas",
     "value": -46.9,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Mel",
     "pay": "Débito"
@@ -5746,7 +5763,7 @@ let DATA=[
     "desc": "Esfirras",
     "value": -14.98,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Delivery",
     "pay": "Débito"
@@ -5756,7 +5773,7 @@ let DATA=[
     "desc": "Combustível Carro",
     "value": -50,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Débito"
@@ -5766,7 +5783,7 @@ let DATA=[
     "desc": "Farmacia - Faringite Milena",
     "value": -42.78,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Saúde/Farmácia",
     "pay": "Débito"
@@ -5776,7 +5793,7 @@ let DATA=[
     "desc": "Bom Ar - Cheirinho Sala",
     "value": -35.06,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Débito"
@@ -5786,7 +5803,7 @@ let DATA=[
     "desc": "Google",
     "value": -9.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Streaming/Assinaturas",
     "pay": "Débito"
@@ -5806,7 +5823,7 @@ let DATA=[
     "desc": "Granado",
     "value": -27.7,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Débito"
@@ -5816,7 +5833,7 @@ let DATA=[
     "desc": "Assaí Atacadista",
     "value": -94.4,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Débito"
@@ -5826,7 +5843,7 @@ let DATA=[
     "desc": "Pizza iFood Don Rafael",
     "value": -67.24,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Delivery",
     "pay": "Débito"
@@ -5856,7 +5873,7 @@ let DATA=[
     "desc": "Farmacia - Faringite Milena",
     "value": -74.78,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Saúde/Farmácia",
     "pay": "Débito"
@@ -5900,7 +5917,7 @@ let DATA=[
     "desc": "Sabrina Glei - Mercado",
     "value": -52.7,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Débito"
@@ -5910,7 +5927,7 @@ let DATA=[
     "desc": "Esfirra Com Sara",
     "value": -44.94,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Delivery",
     "pay": "Débito"
@@ -5930,7 +5947,7 @@ let DATA=[
     "desc": "Internet",
     "value": -99.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Internet",
     "pay": "Débito"
@@ -5940,7 +5957,7 @@ let DATA=[
     "desc": "Açaí Com Pais Marcus",
     "value": -52.7,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Delivery",
     "pay": "Débito"
@@ -5950,7 +5967,7 @@ let DATA=[
     "desc": "Óleo Moto",
     "value": -31,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Reparo Automóveis",
     "pay": "Débito"
@@ -5960,7 +5977,7 @@ let DATA=[
     "desc": "Pão",
     "value": -5,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Débito"
@@ -6010,7 +6027,7 @@ let DATA=[
     "desc": "Kfc C/ Pais Dá Mel",
     "value": -72.8,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Passeios",
     "pay": "Débito"
@@ -6020,7 +6037,7 @@ let DATA=[
     "desc": "More Cookies C/ Pais Dá Mel",
     "value": -46.8,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Passeios",
     "pay": "Débito"
@@ -6030,7 +6047,7 @@ let DATA=[
     "desc": "Combustivel Carro",
     "value": -50,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Débito"
@@ -6070,7 +6087,7 @@ let DATA=[
     "desc": "iFood",
     "value": -80.72,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Delivery",
     "pay": "Débito"
@@ -6090,7 +6107,7 @@ let DATA=[
     "desc": "Amazon Prime",
     "value": -19.9,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Streaming/Assinaturas",
     "pay": "Débito"
@@ -6140,7 +6157,7 @@ let DATA=[
     "desc": "Fotografica Milena",
     "value": -20,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Débito"
@@ -6251,7 +6268,7 @@ let DATA=[
     "desc": "Wellhub Luciana",
     "value": -69.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Academia",
     "pay": "Débito"
@@ -6261,7 +6278,7 @@ let DATA=[
     "desc": "Roupas Mel Academia (3/5)",
     "value": -60.38,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Mel",
     "pay": "Débito"
@@ -6271,7 +6288,7 @@ let DATA=[
     "desc": "Correntes Shein (3/3)",
     "value": -11.93,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": "Débito"
@@ -6281,7 +6298,7 @@ let DATA=[
     "desc": "Pão",
     "value": -7.41,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Débito"
@@ -6343,7 +6360,7 @@ let DATA=[
     "desc": "2 Camisetas Insider (3/3)",
     "value": -57.95,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": "Débito"
@@ -6353,7 +6370,7 @@ let DATA=[
     "desc": "Café Da Manhã",
     "value": -22.75,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Débito"
@@ -6363,7 +6380,7 @@ let DATA=[
     "desc": "Assinatura Drive",
     "value": -14.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Streaming/Assinaturas",
     "pay": "Débito"
@@ -6373,7 +6390,7 @@ let DATA=[
     "desc": "Padaria Cohab 4 Jabuka",
     "value": -12.04,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Lazer",
     "sub": "Passeios",
     "pay": "Débito"
@@ -6383,7 +6400,7 @@ let DATA=[
     "desc": "Dl*google Google",
     "value": -9.99,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Streaming/Assinaturas",
     "pay": "Débito"
@@ -6393,7 +6410,7 @@ let DATA=[
     "desc": "Pedagio Sertãozinho Eleições",
     "value": -9.6,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Débito"
@@ -6403,7 +6420,7 @@ let DATA=[
     "desc": "Pedagio",
     "value": -9.6,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Débito"
@@ -6433,7 +6450,7 @@ let DATA=[
     "desc": "Ar Condicionado (4/12)",
     "value": -141.95,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Compras Grandes",
     "pay": "Cartão de crédito"
@@ -6443,7 +6460,7 @@ let DATA=[
     "desc": "Combustivel Carro",
     "value": -95.04,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Débito"
@@ -6453,7 +6470,7 @@ let DATA=[
     "desc": "Wellhub Mel",
     "value": -91.7,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Academia",
     "pay": "Débito"
@@ -6463,7 +6480,7 @@ let DATA=[
     "desc": "Gelo - Encontro De Casais",
     "value": -12,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Supermercado",
     "pay": "Débito"
@@ -6473,7 +6490,7 @@ let DATA=[
     "desc": "Mixer (4/12)",
     "value": -10.59,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Compras Grandes",
     "pay": "Cartão de crédito"
@@ -6533,7 +6550,7 @@ let DATA=[
     "desc": "Óculos RP - Marcus (1/3)",
     "value": -190,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Compras Grandes",
     "pay": "Débito"
@@ -6543,7 +6560,7 @@ let DATA=[
     "desc": "Óculos RP - Mel (1/3)",
     "value": -113.33,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Compras Grandes",
     "pay": "Débito"
@@ -6553,7 +6570,7 @@ let DATA=[
     "desc": "Ramavi Perfumaria",
     "value": -55.04,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Débito"
@@ -6563,7 +6580,7 @@ let DATA=[
     "desc": "Combustivel Carro",
     "value": -50,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Variáveis",
     "sub": "Transporte/Combustível",
     "pay": "Débito"
@@ -6573,7 +6590,7 @@ let DATA=[
     "desc": "Meli",
     "value": -19.9,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Fixas",
     "sub": "Streaming/Assinaturas",
     "pay": "Débito"
@@ -6633,7 +6650,7 @@ let DATA=[
     "desc": "Lilu Store (1/3)",
     "value": -76.6,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Mel",
     "pay": "Débito"
@@ -6643,7 +6660,7 @@ let DATA=[
     "desc": "Cristianepcanezin - Barbearia Castelo",
     "value": -60,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": "Débito"
@@ -6653,7 +6670,7 @@ let DATA=[
     "desc": "Roto Roto Art Esportivo (1/5)",
     "value": -48,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Mel",
     "pay": "Débito"
@@ -6663,7 +6680,7 @@ let DATA=[
     "desc": "Protetor Solar",
     "value": -26.1,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Gerais",
     "pay": "Débito"
@@ -6673,7 +6690,7 @@ let DATA=[
     "desc": "Cabo Usb C",
     "value": -23.73,
     "account": "Nubank - Mel",
-    "status": "Pendente",
+    "status": "Paga",
     "cat": "Extras",
     "sub": "Compras Marcus",
     "pay": "Débito"
@@ -9431,6 +9448,32 @@ function positionNow(){
 }
 function positionDate(iso){return iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)}
 
+/* Referências mensais informadas pelo usuário em 28/12/2026.
+   São parâmetros de orçamento, não lançamentos reais nem deduções automáticas do saldo. */
+const MONTHLY_REFERENCE=[
+ {name:'Supermercado',amount:1600,group:'Variáveis'},
+ {name:'Lazer',amount:500,group:'Variáveis'},
+ {name:'Compras',amount:800,group:'Variáveis'},
+ {name:'Água',amount:80,group:'Contas fixas'},
+ {name:'Energia (média unitária)',amount:275,group:'Contas fixas'},
+ {name:'Combustível (sem viagem atípica)',amount:375,group:'Variáveis'},
+ {name:'Habitação (previsão)',amount:710,group:'Contas fixas'},
+ {name:'Aluguel RP',amount:1417,group:'Contas fixas'},
+ {name:'Internet Desktop',amount:99.99,group:'Contas fixas'},
+ {name:'Pós-graduação',amount:260,group:'Contas fixas'},
+ {name:'Telefone Marcus',amount:45,group:'Contas fixas'},
+ {name:'Telefone Mel',amount:49,group:'Contas fixas'},
+ {name:'Academia Marcus',amount:91.70,group:'Contas fixas'},
+ {name:'Academia Mel',amount:91.70,group:'Contas fixas'},
+ {name:'Meli+',amount:19.90,group:'Assinaturas'},
+ {name:'YouTube',amount:26.90,group:'Assinaturas'},
+ {name:'Amazon Prime',amount:19.90,group:'Assinaturas'},
+ {name:'ChatGPT',amount:43,group:'Assinaturas'},
+ {name:'Google Drive Marcus',amount:9.99,group:'Assinaturas'},
+ {name:'Google One Mel',amount:14.99,group:'Assinaturas'},
+ {name:'Crunchyroll (Pix)',amount:5,group:'Assinaturas'},
+ {name:'Seguro cartão Marcus',amount:9.90,group:'Assinaturas'}
+];
 const GOAL_SPECS=[{name:'Supermercado',max:1600,test:r=>N(r.sub)==='supermercado',icon:'ico-bag',active:'#cf5347',light:'#ffd2bd'},{name:'Lazer',max:500,test:r=>N(r.cat)==='lazer',icon:'ico-glass',active:'#d99a2b',light:'#f8e3ae'},{name:'Compras',max:800,test:r=>N(r.cat)==='extras'&&['compras marcus','compras mel'].includes(N(r.sub)),icon:'ico-layers',active:'#08795a',light:'#b2e4c4'}];
 let filtered=[],page=0,dialogPage=0,chartMonths=[],chartSelection=null,graphSvg=null,donutSegments=[];
 const svgIcon=(name,stroke='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#${name}"/></svg>`;
@@ -9736,6 +9779,35 @@ bindStatementCard('santander-statement-card','santander-statement');
 bindStatementCard('itau-statement-card','itau-statement');
 bindStatementCard('flash-statement-card','flash-statement');
 bindStatementCard('ticket-statement-card','ticket-statement');
+/* Simulador de compra: ferramenta de planejamento, nunca grava na DATA. */
+(function setupPurchaseSimulator(){
+ const overlay=$('simulation-overlay'),open=$('simulate-open'),close=$('simulation-close'),run=$('simulation-run');
+ if(!overlay||!open||!close||!run)return;
+ const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v);
+ function hide(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ function show(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('simulation-result').innerHTML='<div class="simulation-empty"><span>✦</span><strong>Sua simulação aparecerá aqui</strong><small>Preencha o item, o valor e as parcelas para avaliar o impacto.</small></div>';$('sim-item').focus();}
+ open.addEventListener('click',show);close.addEventListener('click',hide);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)hide();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))hide();});
+ run.addEventListener('click',()=>{
+  const item=$('sim-item').value.trim(),value=Number($('sim-value').value),installments=Number($('sim-installments').value);
+  const root=$('simulation-result');
+  if(!item||!Number.isFinite(value)||value<=0||!Number.isInteger(installments)||installments<1){root.innerHTML='<div class="simulation-empty"><strong>Confira os dados da compra</strong><small>Informe o nome do item e um valor válido.</small></div>';return;}
+  const per=Math.round(value/installments*100)/100;
+  const total=per*installments;
+  const today=new Date(),iso=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+  const position=positionNow(),available=Number(position.projectedFree)||0;
+  const after=Math.round((available-per)*100)/100;
+  const fits=after>=0;
+  const pct=available>0?Math.min(100,Math.max(0,per/available*100)):100;
+  const title=fits?'Cabe no disponível projetado atual':'Não cabe no disponível projetado atual';
+  const explanation=fits
+   ?'A primeira parcela cabe no disponível projetado de hoje. Após reservar essa parcela, restariam '+money(after)+'. Para parcelas futuras, confira novamente o orçamento de cada mês antes de assumir o compromisso.'
+   :'A parcela supera o disponível projetado atual em '+money(Math.abs(after))+'. Para manter uma margem segura, seria melhor reduzir o valor, aumentar o prazo ou aguardar maior disponibilidade.';
+  root.innerHTML='<div class="simulation-score '+(fits?'good':'bad')+'"><div class="simulation-verdict"><strong>'+(fits?'Compra comportável':'Atenção ao orçamento')+'</strong><span>'+(fits?'CABE AGORA':'NÃO CABE AGORA')+'</span></div><div class="simulation-item-name">'+safe(item)+' · '+installments+'x</div><div class="simulation-metrics"><div class="simulation-metric"><small>Valor da parcela</small><strong>'+money(per)+'</strong></div><div class="simulation-metric"><small>Disponível projetado</small><strong>'+money(available)+'</strong></div><div class="simulation-metric"><small>Após 1ª parcela</small><strong>'+money(after)+'</strong></div></div><div class="simulation-bar"><span style="width:'+pct.toFixed(1)+'%"></span></div><p class="simulation-explanation">'+explanation+'</p><div class="simulation-reference">Valor total: <strong>'+money(total)+'</strong> · Prazo: <strong>'+installments+' '+(installments===1?'pagamento':'parcelas')+'</strong><br/>Referência calculada em '+positionDate(iso)+'. O teste compara a parcela com o disponível projetado atual; não presume juros nem renda futura.</div></div>';
+ });
+})();
+
 init();
 
 /* Atualização automática da data e hora (HH:mm) da última publicação do HTML no GitHub.
