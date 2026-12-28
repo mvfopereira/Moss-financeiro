@@ -9589,9 +9589,11 @@ function positionNow(){
  const pendingIncome=DATA.filter(r=>r.value>0&&N(r.status)==='pendente'&&r.date.slice(0,7)===todayISO.slice(0,7)&&!isBenefitMovement(r));
  const pendingFuture=pendingIncome.filter(r=>r.date>=todayISO),pendingPast=pendingIncome.filter(r=>r.date<todayISO);
  const amountIncome=items=>items.reduce((v,r)=>v+Math.round(r.value*100),0)/100;
- const expectedIncome=amountIncome(pendingFuture),overdueIncome=amountIncome(pendingPast),projectedFree=Math.round((free+expectedIncome)*100)/100;
+ const expectedIncome=amountIncome(pendingFuture),overdueIncome=amountIncome(pendingPast);
+ const benefitFlash=Number(benefitCurrentBalance('flash',todayISO))||0,benefitTicket=Number(benefitCurrentBalance('ticket',todayISO))||0,benefitsAvailable=Math.round((benefitFlash+benefitTicket)*100)/100;
+ const projectedFree=Math.round((free+expectedIncome+benefitsAvailable)*100)/100;
  const latestDate=[...cleared.map(cashDate),...settled.map(r=>r.date)].reduce((d,r)=>r>d?r:d,cutoff);
- return {accounts,inflow,outflow,purchasesOut,settlementsOut,commitments,plannedCommitments,obligations,reserved,free,expectedIncome,overdueIncome,projectedFree,cleared,settled,latestDate,asOf:REFERENCE.asOf};
+ return {accounts,inflow,outflow,purchasesOut,settlementsOut,commitments,plannedCommitments,obligations,reserved,free,expectedIncome,overdueIncome,benefitFlash,benefitTicket,benefitsAvailable,projectedFree,cleared,settled,latestDate,asOf:REFERENCE.asOf};
 }
 function positionDate(iso){return iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)}
 
@@ -9648,7 +9650,7 @@ function projectFamilyCashflow(lastMonthKey,purchaseSchedule){
  if(lastIndex<startIndex)return [];
  const monthlyBase=MONTHLY_REFERENCE.reduce((total,r)=>total+(N(r.name)===POSTGRAD_FORECAST_NAME?0:Number(r.amount)||0),0);
  const moneySum=items=>items.reduce((t,r)=>t+Math.round(Math.abs(Number(r.value)||0)*100),0)/100;
- const rows=[];let balance=Math.round(((Number(position.projectedFree)||0)+currentBenefits)*100)/100;
+ const rows=[];let balance=Math.round((Number(position.projectedFree)||0)*100)/100;
  for(let index=startIndex;index<=lastIndex;index++){
   const year=Math.floor(index/12),month=index%12+1,key=year+'-'+String(month).padStart(2,'0');
   let salary=0,flash=0,vr=0,rent=0,baseline=0,contracts=[];
@@ -9664,12 +9666,13 @@ function projectFamilyCashflow(lastMonthKey,purchaseSchedule){
    baseline=monthlyBase;
    contracts=DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&Number(r.value)<0&&N(r.status)==='pendente'&&!isFlexibleForecastExpense(r));
    const contracted=moneySum(contracts);
-   balance=Math.round((balance+salary+flash+vr+rent-baseline-contracted)*100)/100;
+   const goalContributions=SAVINGS_GOALS.reduce((total,g)=>total+g.contributions.filter(x=>x.date.slice(0,7)===key).reduce((v,x)=>v+Number(x.amount||0),0),0);
+   balance=Math.round((balance+salary+flash+vr+rent-baseline-contracted-goalContributions)*100)/100;
   }
-  const contracted=moneySum(contracts);
+  const contracted=moneySum(contracts),goalContributions=SAVINGS_GOALS.reduce((total,g)=>total+g.contributions.filter(x=>x.date.slice(0,7)===key).reduce((v,x)=>v+Number(x.amount||0),0),0);
   const purchase=Math.round((Number(purchaseSchedule&&purchaseSchedule[key])||0)*100)/100;
   const before=balance,after=Math.round((before-purchase)*100)/100;
-  rows.push({key,label:monthLabelFromKey(key),salary,salaryMarcus:key==='2027-01'?4000:(key===currentKey?0:3000),salaryMel:key===currentKey?0:3000,flash,vr,rent,baseline,contracts,contracted,before,purchase,after,current:key===currentKey,currentBenefits});
+  rows.push({key,label:monthLabelFromKey(key),salary,salaryMarcus:key==='2027-01'?4000:(key===currentKey?0:3000),salaryMel:key===currentKey?0:3000,flash,vr,rent,baseline,contracts,contracted,goalContributions,before,purchase,after,current:key===currentKey,currentBenefits});
   balance=after;
  }
  return rows;
@@ -9828,15 +9831,15 @@ function renderReserves(total){
   const label=/emergencia/i.test(name)?'Reserva de emergência':/caucao/i.test(name)?'Caução':/ferias/i.test(name)?'Objetivo reservado':/pagamento/i.test(name)?'Valor com destino definido':'Reserva geral';
   return '<div class="obligation-item"><div><b>'+safe(name)+'</b><small>'+label+' · não compõe o saldo livre</small></div><strong>'+brPositive(amount)+'</strong></div>';
  }).join('')||'<p class="empty">Nenhuma reserva cadastrada.</p>';
- $('savings-goals').innerHTML=SAVINGS_GOALS.map(g=>'<article class="savings-goal-card"><div class="savings-goal-top"><div><h3>'+safe(g.name)+'</h3><p>Objetivo até '+positionDate(g.dueDate)+'</p></div><span class="savings-goal-status">Em planejamento</span></div><div class="savings-goal-target">'+brPositive(g.target)+'</div><div class="savings-goal-progress" aria-label="Acumulado ainda não informado"><span></span></div><p class="savings-goal-note">Acumulado ainda não informado · esta meta não é despesa nem saldo reservado.</p><div class="savings-goal-contributions"><strong>Planejamento de aportes</strong>'+g.contributions.map((x,i)=>'<div><span>'+['Janeiro','Fevereiro','Março'][i]+' · '+brPositive(x.amount)+'</span><small>'+positionDate(x.date)+'</small></div>').join('')+'</div></article>').join('')||'<p class="empty">Nenhuma meta de economia cadastrada.</p>';
+ $('savings-goals').innerHTML=SAVINGS_GOALS.map(g=>'<article class="savings-goal-card"><div class="savings-goal-top"><div><h3>'+safe(g.name)+'</h3><p>Objetivo até '+positionDate(g.dueDate)+'</p></div><span class="savings-goal-status">Aportes previstos</span></div><div class="savings-goal-target">'+brPositive(g.target)+'</div><p class="savings-goal-note">Valor planejado para separar em cada mês. Os aportes reduzem o saldo da projeção, mas só viram despesa/movimentação real quando forem efetivamente transferidos ou pagos.</p><div class="savings-goal-contributions"><strong>Descontos programados na projeção</strong>'+g.contributions.map((x,i)=>'<div><span>'+['Janeiro','Fevereiro','Março'][i]+' · '+brPositive(x.amount)+'</span><small>'+positionDate(x.date)+'</small></div>').join('')+'</div></article>').join('')||'<p class="empty">Nenhuma meta de economia cadastrada.</p>';
 }
 function renderExpectedIncomeDetails(position){
  const today=new Date();const todayISO=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
  const rows=DATA.filter(r=>r.value>0&&N(r.status)==='pendente'&&r.date.slice(0,7)===todayISO.slice(0,7)&&r.date>=todayISO&&!['flash','alimentacao tese'].includes(N(r.account))&&N(r.pay)!=='cartao flash').sort((a,b)=>a.date.localeCompare(b.date));
  const list=rows.map(r=>'<div class="obligation-item"><div><b>'+safe(r.desc||'Receita prevista')+'</b><small>Previsto para '+positionDate(r.date)+' · '+safe(r.account||'Conta a definir')+'</small></div><strong>'+brPositive(r.value)+'</strong></div>').join('');
-  const flashBalance=benefitCurrentBalance('flash',todayISO);
-  const flashLine=flashBalance!==null?'<div class="obligation-item"><div><b>Flash · benefício já disponível</b><small>Saldo atual informado · fora do saldo bancário e do disponível projetado</small></div><strong>'+brPositive(flashBalance)+'</strong></div>':'';
-  $('projected-income-breakdown').innerHTML='<div class="projection-detail-heading"><b>Receitas previstas a entrar</b><strong>'+brPositive(position.expectedIncome)+'</strong></div>'+(list||'<p class="empty">Nenhuma receita futura pendente neste mês.</p>')+'<p class="projection-hint">Esses valores ainda não foram recebidos e só entram na Carteira quando forem confirmados.</p>'+(flashLine?'<div class="projection-detail-heading"><b>Benefícios já disponíveis · fora da projeção</b></div>'+flashLine:'');
+  const flashBalance=position.benefitFlash,ticketBalance=position.benefitTicket;
+  const benefitLines='<div class="projection-detail-heading"><b>Benefícios disponíveis considerados na projeção</b><strong>'+brPositive(position.benefitsAvailable)+'</strong></div>'+(flashBalance!==null?'<div class="obligation-item"><div><b>Flash</b><small>Saldo atual do benefício</small></div><strong>'+brPositive(flashBalance)+'</strong></div>':'')+(ticketBalance!==null?'<div class="obligation-item"><div><b>Ticket · VR Coca</b><small>Saldo atual do benefício</small></div><strong>'+brPositive(ticketBalance)+'</strong></div>':'');
+  $('projected-income-breakdown').innerHTML='<div class="projection-detail-heading"><b>Receitas previstas a entrar</b><strong>'+brPositive(position.expectedIncome)+'</strong></div>'+(list||'<p class="empty">Nenhuma receita futura pendente neste mês.</p>')+'<p class="projection-hint">Receitas futuras só entram na Carteira quando forem confirmadas. Os saldos atuais de Flash e Ticket aparecem abaixo e já compõem o disponível projetado.</p>'+benefitLines;
 }
 function tipHtml(title,rows=[],extra=''){return `<div class="eyebrow">Moss · Detalhes</div><h4>${safe(title)}</h4>${rows.map(([key,val])=>`<div class="tip-row"><span>${safe(key)}</span><strong>${safe(val)}</strong></div>`).join('')}${extra?`<hr><div class="tip-info">${extra}</div>`:''}`}
 function setupMetrics(inc,out,balance,rate){const incRows=filtered.filter(r=>r.value>0&&actual(r)),expRows=filtered.filter(r=>r.value<0&&!r.estimated&&(actual(r)||cardOf(r)));let topInc=[...incRows].sort((a,b)=>b.value-a.value).slice(0,1)[0],topExp=[...expRows].sort((a,b)=>a.value-b.value).slice(0,1)[0];attachTip($('income-card'),()=>tipHtml('Receitas no filtro',[['Lançamentos',String(incRows.length)],['Média por entrada',brPositive(inc/Math.max(incRows.length,1))]],topInc?`Maior entrada: <b>${safe(topInc.desc)}</b> · ${brPositive(topInc.value)}`:'Nenhuma entrada no período'));attachTip($('expense-card'),()=>tipHtml('Despesas no filtro',[['Lançamentos',String(expRows.length)],['Gasto médio',brPositive(out/Math.max(expRows.length,1))]],topExp?`Maior despesa: <b>${safe(topExp.desc)}</b> · ${brPositive(topExp.value)}`:'Nenhuma despesa no período'));attachTip($('balance-card'),()=>tipHtml('Resultado do período',[['Entradas',brPositive(inc)],['Saídas',brPositive(out)],['Saldo',brMoney(balance)]],'Não confundir com o saldo disponível em contas.'));attachTip($('saving-card'),()=>tipHtml('Taxa de economia',[['Resultado',brPct(rate)],['Para cada R$ 100 recebidos',Number.isFinite(rate)?brMoney(rate):'Sem base']],'Taxa = (receitas − despesas) ÷ receitas; pode ser negativa.'))}
@@ -10013,7 +10016,7 @@ bindStatementCard('ticket-statement-card','ticket-statement');
    const statusClass=r.after>=0?'positive':'negative';
    const contracts=r.contracts.length?'<details class="month-contracts"><summary><span>Ver compromissos já assumidos</span><strong>'+money(r.contracted)+'</strong></summary><div class="month-contract-list">'+r.contracts.map(x=>'<div class="month-contract-row"><span>'+safe(x.desc)+'</span><strong>'+money(Math.abs(Number(x.value)||0))+'</strong></div>').join('')+'</div></details>':'<div class="month-contracts-empty">Sem outros compromissos parcelados cadastrados.</div>';
    const starting=r.current?'<div class="month-section"><h4>PONTO DE PARTIDA</h4><div class="month-data-row"><span>Posição livre + benefícios disponíveis</span><strong>'+money(r.before)+'</strong></div><small>Benefícios considerados: '+money(r.currentBenefits)+'</small></div>':'<div class="month-section"><h4>ENTRADAS PREVISTAS</h4><div class="month-data-row"><span>Salário Marcus</span><strong>'+money(r.salaryMarcus)+'</strong></div><div class="month-data-row"><span>Salário Mel</span><strong>'+money(r.salaryMel)+'</strong></div><div class="month-data-row"><span>Flash</span><strong>'+money(r.flash)+'</strong></div><div class="month-data-row"><span>VR Coca</span><strong>'+money(r.vr)+'</strong></div><div class="month-data-row"><span>Aluguel Jaboticabal <em>(condicional)</em></span><strong>'+money(r.rent)+'</strong></div><div class="month-income-total"><span>Total de entradas previstas</span><strong>'+money(r.salary+r.flash+r.vr+r.rent)+'</strong></div></div>';
-   const outflow=r.current?'':'<div class="month-section"><h4>SAÍDAS PREVISTAS</h4><div class="month-data-row"><span>Orçamento familiar</span><strong>'+money(r.baseline)+'</strong></div><div class="month-data-row"><span>Compromissos já assumidos</span><strong>'+money(r.contracted)+'</strong></div><div class="month-data-row"><span>Parcela desta simulação</span><strong>'+money(r.purchase)+'</strong></div></div>';
+   const outflow=r.current?'':'<div class="month-section"><h4>SAÍDAS PREVISTAS</h4><div class="month-data-row"><span>Orçamento familiar</span><strong>'+money(r.baseline)+'</strong></div><div class="month-data-row"><span>Compromissos já assumidos</span><strong>'+money(r.contracted)+'</strong></div><div class="month-data-row"><span>Aporte CRQ 2027 planejado</span><strong>'+money(r.goalContributions)+'</strong></div><div class="month-data-row"><span>Parcela desta simulação</span><strong>'+money(r.purchase)+'</strong></div></div>';
    return '<article class="month-card"><header class="month-card-head"><div><span class="month-kicker">'+(r.current?'PONTO DE PARTIDA':'PROJEÇÃO DO MÊS')+'</span><h3>'+r.label+'</h3></div><span class="month-status '+statusClass+'">'+(r.after>=0?'Saldo positivo':'Saldo negativo')+'</span></header><div class="month-balance"><small>'+(r.current?'Posição inicial considerada':'Saldo após todas as movimentações')+'</small><strong class="'+statusClass+'">'+money(r.after)+'</strong></div>'+starting+outflow+(r.current?'':contracts)+'</article>';
   }).join('');
   const verdict=allFit?'Compra comportável no horizonte simulado':failing.length+' mês(es) com saldo projetado negativo';
