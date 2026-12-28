@@ -200,14 +200,19 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 .section-collapse-toggle svg{width:17px;height:17px;transition:transform .22s ease}
 .section-collapse-toggle:hover{background:var(--panel-soft);transform:translateY(-1px);box-shadow:0 5px 13px #172c2118}
 .section-collapse-toggle[aria-expanded="false"]{background:linear-gradient(145deg,#e8f1e9,#f8f8f1);color:var(--deep)}
-.panel.section-collapsed,.credit-tracker.section-collapsed{height:auto!important;min-height:0!important;padding:11px 14px!important;background:linear-gradient(115deg,#145b43 0%,#23775a 100%)!important;border-color:#176448!important;box-shadow:0 7px 18px #123d2d25,inset 0 1px #ffffff38!important;color:#fff!important}
-.section-collapsed .panel-heading,.section-collapsed .credit-tracker-heading,.section-collapsed .section-collapse-heading{margin:0!important;min-height:28px}
-.section-collapsed .panel-heading h2,.section-collapsed .credit-tracker-heading h2,.section-collapsed .section-collapse-heading h2{color:#fff!important}
-.section-collapsed .panel-heading p,.section-collapsed .credit-tracker-heading p,.section-collapsed .section-collapse-heading .explainer{color:#e0eee7!important}
-.section-collapsed .period-pill,.section-collapsed .credit-live-label{color:#fff!important;border-color:#ffffff60!important;background:#ffffff18!important}
-.section-collapsed .section-collapse-toggle{color:#fff!important;background:#ffffff20!important;border-color:#ffffff75!important;box-shadow:none}
-.section-collapsed .heading-icon{color:#e5f2e9!important}
-@media(max-width:600px){.section-collapse-toggle{width:28px;height:28px;flex-basis:28px}.panel.section-collapsed,.credit-tracker.section-collapsed{padding:10px 12px!important}}
+/* Estado recolhido: índice editorial leve, não uma pilha de botões verdes */
+.panel.section-collapsed,.credit-tracker.section-collapsed{height:auto!important;min-height:0!important;padding:13px 4px!important;background:transparent!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--sage) 17%,var(--line))!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)!important;transition:padding .28s ease,border-color .28s ease,background .28s ease}
+.section-collapsed .panel-heading,.section-collapsed .credit-tracker-heading,.section-collapsed .section-collapse-heading{margin:0!important;min-height:42px}
+.section-collapsed .panel-heading h2,.section-collapsed .credit-tracker-heading h2,.section-collapsed .section-collapse-heading h2{color:var(--ink)!important;font-size:15px!important;letter-spacing:-.3px}
+.section-collapsed .panel-heading p,.section-collapsed .credit-tracker-heading p,.section-collapsed .section-collapse-heading .explainer{color:var(--muted)!important;font-size:10.5px!important}
+.section-collapsed .period-pill,.section-collapsed .credit-live-label{color:var(--sage)!important;border-color:color-mix(in srgb,var(--sage) 20%,var(--line))!important;background:color-mix(in srgb,var(--sage) 7%,var(--surface))!important}
+.section-collapsed .section-collapse-toggle{width:34px;height:34px;flex-basis:34px;color:var(--sage)!important;background:color-mix(in srgb,var(--sage) 7%,var(--surface))!important;border-color:color-mix(in srgb,var(--sage) 20%,var(--line))!important;box-shadow:none}
+.section-collapsed .heading-icon{width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--sage) 9%,var(--surface));color:var(--sage)!important;display:grid;place-items:center}
+.section-collapsed .heading-icon svg{width:19px;height:19px}
+.section-collapsed .section-collapse-toggle svg{transform:rotate(-90deg)}
+.section-collapsed .section-collapse-toggle[aria-expanded="true"] svg{transform:rotate(0deg)}
+@media(prefers-reduced-motion:reduce){.section-collapse-toggle,.panel.section-collapsed,.credit-tracker.section-collapsed{transition:none!important}}
+@media(max-width:600px){.section-collapse-toggle{width:32px;height:32px;flex-basis:32px}.panel.section-collapsed,.credit-tracker.section-collapsed{padding:11px 2px!important}.section-collapsed .panel-heading,.section-collapsed .credit-tracker-heading{gap:9px}.section-collapsed .panel-heading p,.section-collapsed .credit-tracker-heading p{max-width:250px}}
 /* Controle mestre de expansão/recolhimento junto ao seletor de tema */
 .topbar-title-row{gap:9px}
 .sections-master-toggle{width:31px;height:31px;flex:0 0 31px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--sage);display:grid;place-items:center;padding:6px;cursor:pointer;box-shadow:0 2px 7px #172c2110;transition:background .18s ease,transform .18s ease,border-color .18s ease}
@@ -9800,15 +9805,30 @@ function setupSectionCollapses(){
   header.appendChild(button);
   let collapsed=false;
   try{collapsed=localStorage.getItem('moss-section-'+section.key)==='collapsed'}catch(e){}
-  const apply=()=>{
-   targets.forEach(el=>{el.hidden=collapsed});
+  const apply=(animate=false)=>{
+   targets.forEach(el=>{
+    if(!animate){el.hidden=collapsed;return;}
+    if(collapsed){
+     if(el.hidden)return;
+     const height=el.getBoundingClientRect().height||el.scrollHeight;
+     const motion=el.animate([{height:height+'px',opacity:1,transform:'translateY(0)'},{height:'0px',opacity:0,transform:'translateY(-7px)'}],{duration:260,easing:'cubic-bezier(.22,.75,.25,1)'});
+     el.style.overflow='hidden';
+     motion.onfinish=()=>{el.hidden=true;el.style.removeProperty('height');el.style.removeProperty('overflow');el.style.removeProperty('opacity');el.style.removeProperty('transform')};
+    }else{
+     el.hidden=false;
+     const height=el.scrollHeight;
+     el.style.overflow='hidden';
+     const motion=el.animate([{height:'0px',opacity:0,transform:'translateY(-7px)'},{height:height+'px',opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+     motion.onfinish=()=>{el.style.removeProperty('height');el.style.removeProperty('overflow');el.style.removeProperty('opacity');el.style.removeProperty('transform')};
+    }
+   });
    panel.classList.toggle('section-collapsed',collapsed);
    button.setAttribute('aria-expanded',String(!collapsed));
    button.setAttribute('aria-label',collapsed?'Expandir '+section.key:'Recolher '+section.key);
    button.querySelector('svg').style.transform=collapsed?'rotate(-90deg)':'rotate(0deg)';
   };
   const control={key:section.key,get collapsed(){return collapsed},setCollapsed(value){
-   collapsed=!!value;apply();
+   collapsed=!!value;apply(true);
    try{localStorage.setItem('moss-section-'+section.key,collapsed?'collapsed':'expanded')}catch(e){}
   }};
   button.addEventListener('click',()=>{control.setCollapsed(!collapsed);updateSectionsMaster()});
