@@ -9803,7 +9803,7 @@ bindStatementCard('ticket-statement-card','ticket-statement');
  run.addEventListener('click',()=>{
   const item=$('sim-item').value.trim(),value=Number($('sim-value').value),installments=Number($('sim-installments').value),startMonth=monthInput.value;
   const root=$('simulation-result');
-  if(!item||!Number.isFinite(value)||value<=0||!Number.isInteger(installments)||installments<1||!/^\\d{4}-\\d{2}$/.test(startMonth)){root.innerHTML='<div class="simulation-empty"><strong>Confira os dados da compra</strong><small>Informe o item, o valor e o mês da primeira parcela.</small></div>';return;}
+  if(!item||!Number.isFinite(value)||value<=0||!Number.isInteger(installments)||installments<1||!/^\d{4}-\d{2}$/.test(startMonth)){root.innerHTML='<div class="simulation-empty"><strong>Confira os dados da compra</strong><small>Informe o item, o valor e o mês da primeira parcela.</small></div>';return;}
   const totalCents=Math.round(value*100),baseCents=Math.floor(totalCents/installments),remainder=totalCents-baseCents*installments;
   const centsFor=i=>baseCents+(i<remainder?1:0),moneyCents=c=>money(c/100);
   const startParts=startMonth.split('-').map(Number),startDate=new Date(startParts[0],startParts[1]-1,1);
