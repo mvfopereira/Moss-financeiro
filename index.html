@@ -9477,6 +9477,47 @@ const MONTHLY_REFERENCE=[
  {name:'Crunchyroll (Pix)',amount:5,group:'Assinaturas'},
  {name:'Seguro cartão Marcus',amount:9.90,group:'Assinaturas'}
 ];
+/* Premissas conservadoras de projeção familiar — autorizadas em 28/12/2026.
+   Salários líquidos mínimos previstos; não são lançamentos recebidos.
+   Benefícios e aluguel recebido não entram no cenário-base até confirmação específica. */
+const MONTHLY_INCOME_FORECAST=[
+ {name:'Salário Marcus (mínimo conservador)',amount:3000,day:5},
+ {name:'Salário Mel (mínimo conservador)',amount:3000,day:1}
+];
+const FLEXIBLE_FORECAST_EXPENSES=new Set(['habitacao','internet','aluguel rp','energia','agua']);
+const POSTGRAD_FORECAST_NAME='pos graduacao';
+function isFlexibleForecastExpense(r){
+ const desc=N(r.desc),sub=N(r.sub);
+ return FLEXIBLE_FORECAST_EXPENSES.has(desc)||FLEXIBLE_FORECAST_EXPENSES.has(sub);
+}
+function monthKeyFromDate(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');}
+function monthLabelFromKey(key){
+ const [y,m]=key.split('-').map(Number);
+ return new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(new Date(y,m-1,1));
+}
+function projectFamilyCashflow(lastMonthKey,purchaseSchedule){
+ const now=new Date(),currentKey=monthKeyFromDate(now),position=positionNow();
+ const startParts=currentKey.split('-').map(Number),lastParts=lastMonthKey.split('-').map(Number);
+ const startIndex=startParts[0]*12+startParts[1]-1,lastIndex=lastParts[0]*12+lastParts[1]-1;
+ if(lastIndex<startIndex)return [];
+ const monthlyBase=MONTHLY_REFERENCE.reduce((total,r)=>total+(N(r.name)===POSTGRAD_FORECAST_NAME?0:Number(r.amount)||0),0);
+ const rows=[];let balance=Number(position.projectedFree)||0;
+ for(let index=startIndex;index<=lastIndex;index++){
+  const year=Math.floor(index/12),month=index%12+1,key=year+'-'+String(month).padStart(2,'0');
+  if(key!==currentKey){
+   const income=MONTHLY_INCOME_FORECAST.reduce((t,r)=>t+Number(r.amount||0),0);
+   const baseline=monthlyBase;
+   const contracted=DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&r.value<0&&N(r.status)==='pendente'&&!isFlexibleForecastExpense(r))
+    .reduce((t,r)=>t+Math.round(Math.abs(Number(r.value)||0)*100),0)/100;
+   balance=Math.round((balance+income-baseline-contracted)*100)/100;
+  }
+  const purchase=Math.round((Number(purchaseSchedule&&purchaseSchedule[key])||0)*100)/100;
+  const before=balance,after=Math.round((before-purchase)*100)/100;
+  rows.push({key,label:monthLabelFromKey(key),before,purchase,after});
+  balance=after;
+ }
+ return rows;
+}
 const GOAL_SPECS=[{name:'Supermercado',max:1600,test:r=>N(r.sub)==='supermercado',icon:'ico-bag',active:'#cf5347',light:'#ffd2bd'},{name:'Lazer',max:500,test:r=>N(r.cat)==='lazer',icon:'ico-glass',active:'#d99a2b',light:'#f8e3ae'},{name:'Compras',max:800,test:r=>N(r.cat)==='extras'&&['compras marcus','compras mel'].includes(N(r.sub)),icon:'ico-layers',active:'#08795a',light:'#b2e4c4'}];
 let filtered=[],page=0,dialogPage=0,chartMonths=[],chartSelection=null,graphSvg=null,donutSegments=[];
 const svgIcon=(name,stroke='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#${name}"/></svg>`;
@@ -9802,28 +9843,21 @@ bindStatementCard('ticket-statement-card','ticket-statement');
  monthInput.value=current.getFullYear()+'-'+String(current.getMonth()+1).padStart(2,'0');
  run.addEventListener('click',()=>{
   const item=$('sim-item').value.trim(),value=Number($('sim-value').value),installments=Number($('sim-installments').value),startMonth=monthInput.value;
-  const root=$('simulation-result');
-  if(!item||!Number.isFinite(value)||value<=0||!Number.isInteger(installments)||installments<1||!/^\d{4}-\d{2}$/.test(startMonth)){root.innerHTML='<div class="simulation-empty"><strong>Confira os dados da compra</strong><small>Informe o item, o valor e o mês da primeira parcela.</small></div>';return;}
+  const root=$('simulation-result'),currentKey=monthKeyFromDate(new Date());
+  if(!item||!Number.isFinite(value)||value<=0||!Number.isInteger(installments)||installments<1||!/^[0-9]{4}-[0-9]{2}$/.test(startMonth)||startMonth<currentKey){root.innerHTML='<div class="simulation-empty"><strong>Confira os dados da compra</strong><small>Informe o item, o valor, as parcelas e um mês igual ou posterior ao atual.</small></div>';return;}
   const totalCents=Math.round(value*100),baseCents=Math.floor(totalCents/installments),remainder=totalCents-baseCents*installments;
   const centsFor=i=>baseCents+(i<remainder?1:0),moneyCents=c=>money(c/100);
-  const startParts=startMonth.split('-').map(Number),startDate=new Date(startParts[0],startParts[1]-1,1);
-  const currentMonth=current.getFullYear()+'-'+String(current.getMonth()+1).padStart(2,'0');
-  const isCurrent=startMonth===currentMonth;
-  const position=positionNow(),available=Number(position.projectedFree)||0;
-  const firstCents=centsFor(0),after=Math.round((available-firstCents/100)*100)/100,fits=after>=0;
-  const pct=available>0?Math.min(100,Math.max(0,(firstCents/100)/available*100)):100;
+  const startParts=startMonth.split('-').map(Number),startDate=new Date(startParts[0],startParts[1]-1,1),purchaseSchedule={};
+  for(let i=0;i<installments;i++){const d=new Date(startDate.getFullYear(),startDate.getMonth()+i,1),key=monthKeyFromDate(d);purchaseSchedule[key]=Math.round(((purchaseSchedule[key]||0)+centsFor(i)/100)*100)/100;}
+  const lastMonth=Object.keys(purchaseSchedule).sort().slice(-1)[0],projection=projectFamilyCashflow(lastMonth,purchaseSchedule);
+  const failing=projection.filter(r=>r.after<0),allFit=failing.length===0,firstRow=projection.find(r=>r.key===startMonth);
   const monthLabel=d=>new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(d);
-  const schedule=Array.from({length:installments},(_,i)=>{const d=new Date(startDate.getFullYear(),startDate.getMonth()+i,1);return '<div class="simulation-reference-row"><span>'+String(i+1).padStart(2,'0')+' · '+monthLabel(d)+'</span><strong>'+moneyCents(centsFor(i))+'</strong></div>';}).join('');
-  const verdict=isCurrent?(fits?'Compra comportável neste mês':'Atenção ao orçamento deste mês'):'Planejamento para compra futura';
-  const badge=isCurrent?(fits?'CABE NO MÊS':'NÃO CABE NO MÊS'):'INÍCIO EM '+monthLabel(startDate).toUpperCase();
-  const metrics=isCurrent
-   ?'<div class="simulation-metric"><small>Disponível projetado hoje</small><strong>'+money(available)+'</strong></div><div class="simulation-metric"><small>Após 1ª parcela</small><strong>'+money(after)+'</strong></div>'
-   :'<div class="simulation-metric"><small>Início do compromisso</small><strong>'+monthLabel(startDate)+'</strong></div><div class="simulation-metric"><small>Impacto mensal previsto</small><strong>'+moneyCents(firstCents)+'</strong></div>';
-  const explanation=isCurrent
-   ?(fits?'A primeira parcela cabe no disponível projetado atual. Após reservá-la, restariam '+money(after)+'.':'A primeira parcela supera o disponível projetado atual em '+money(Math.abs(after))+'.')
-   :'A compra foi programada para começar em '+monthLabel(startDate)+'. O painel ainda não projeta o saldo livre de meses futuros; por isso, esta simulação mostra o compromisso mensal e seu calendário, sem afirmar que a compra caberá no orçamento futuro.';
-  root.innerHTML='<div class="simulation-score '+(isCurrent?(fits?'good':'bad'):'')+'"><div class="simulation-verdict"><strong>'+verdict+'</strong><span>'+badge+'</span></div><div class="simulation-item-name">'+safe(item)+' · '+installments+'x · primeira parcela em '+monthLabel(startDate)+'</div><div class="simulation-metrics"><div class="simulation-metric"><small>Valor da parcela</small><strong>'+moneyCents(firstCents)+'</strong></div>'+metrics+'</div>'+(isCurrent?'<div class="simulation-bar"><span style="width:'+pct.toFixed(1)+'%"></span></div>':'')+'<p class="simulation-explanation">'+explanation+'</p><details class="simulation-reference-list" open><summary>Calendário das parcelas</summary><div>'+schedule+'</div></details><div class="simulation-reference">Total da compra: <strong>'+moneyCents(totalCents)+'</strong> · Prazo: <strong>'+installments+' '+(installments===1?'pagamento':'parcelas')+'</strong><br/>Simulação informativa. Não cria lançamentos nem altera saldos. A data exata de vencimento depende do fechamento e vencimento do cartão.</div></div>';
- });
+  const schedule=projection.map(r=>'<div class="simulation-reference-row"><span>'+r.label+(r.purchase>0?' · parcela':' · fluxo previsto')+'</span><strong>'+money(r.after)+'</strong></div><div class="simulation-reference-row" style="font-size:11px;color:#748176"><span>Antes da compra'+(r.purchase>0?' · impacto '+money(r.purchase):'')+'</span><span>'+(r.after>=0?'CABE':'FALTA')+'</span></div>').join('');
+  const verdict=allFit?'Compra comportável no horizonte simulado':failing.length+' mês(es) com saldo projetado negativo';
+  const explanation=allFit?'Com as premissas conservadoras cadastradas, o saldo permanece não negativo em todos os meses exibidos, inclusive após as parcelas.':'A projeção indica saldo negativo em '+failing.map(r=>r.label).join(', ')+'. O primeiro mês crítico é '+failing[0].label+'. Não foram consideradas comissões, aluguel recebido nem benefícios como dinheiro disponível.';
+  const refsTotal=MONTHLY_REFERENCE.reduce((t,r)=>t+Number(r.amount||0),0);
+  root.innerHTML='<div class="simulation-score '+(allFit?'good':'bad')+'"><div class="simulation-verdict"><strong>'+verdict+'</strong><span>'+(allFit?'CABE NO PERÍODO':'ATENÇÃO AO ORÇAMENTO')+'</span></div><div class="simulation-item-name">'+safe(item)+' · '+installments+'x · primeira parcela em '+monthLabel(startDate)+'</div><div class="simulation-metrics"><div class="simulation-metric"><small>Valor da parcela</small><strong>'+moneyCents(centsFor(0))+'</strong></div><div class="simulation-metric"><small>Saldo antes da compra no início</small><strong>'+money(firstRow?firstRow.before:0)+'</strong></div><div class="simulation-metric"><small>Saldo após 1ª parcela</small><strong>'+money(firstRow?firstRow.after:0)+'</strong></div></div><p class="simulation-explanation">'+explanation+'</p><details class="simulation-reference-list" open><summary>Projeção mês a mês · saldo após compra</summary><div>'+schedule+'</div></details><div class="simulation-reference">Total da compra: <strong>'+moneyCents(totalCents)+'</strong> · Prazo: <strong>'+installments+' parcelas</strong><br/>O saldo inicial parte da posição livre atual. Nos meses seguintes, entram os salários mínimos previstos e saem os orçamentos e compromissos futuros registrados.</div><div class="simulation-reference">Premissas: R$ 3.000 mensais para Marcus + R$ 3.000 para Mel; orçamento mensal de '+money(refsTotal)+'. Aluguel recebido, Flash, VR Coca e comissões não entram como caixa disponível. A simulação não cria lançamentos nem altera saldos.</div></div>';
+ });;
 })();
 
 init();
