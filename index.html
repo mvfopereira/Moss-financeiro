@@ -533,6 +533,107 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
   width:13px!important;
   height:13px!important;
 }
+
+/* Metas de gastos — restaura composição compacta e reserva espaço próprio para a dica. */
+#goals .goal{
+  height:190px!important;
+  min-height:190px!important;
+  box-sizing:border-box!important;
+  padding:10px 7px 8px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  overflow:hidden!important;
+}
+#goals .goal-title{
+  flex:0 0 22px!important;
+  min-height:22px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  white-space:nowrap!important;
+  font-size:10.5px!important;
+  line-height:1.1!important;
+}
+#goals .goal-title svg{width:19px!important;height:19px!important}
+#goals .goal-main{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  width:100%!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+}
+#goals .meter{
+  flex:0 0 64px!important;
+  width:64px!important;
+  height:64px!important;
+  min-width:64px!important;
+  min-height:64px!important;
+}
+#goals .meter:before{inset:8px!important}
+#goals .meter-val{font-size:15px!important}
+#goals .goal-detail{
+  flex:0 0 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:2px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:center!important;
+  line-height:1.1!important;
+}
+#goals .goal-detail strong{
+  display:block!important;
+  font-size:11.5px!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+}
+#goals .goal-detail p{
+  display:block!important;
+  margin:1px 0 0!important;
+  font-size:9px!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}
+#goals .goal-detail .left,
+#goals .goal-detail .over{
+  display:block!important;
+  width:100%!important;
+  margin:1px 0 0!important;
+  font-size:9.5px!important;
+  line-height:1.1!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  text-align:center!important;
+}
+#goals .goal-hint{
+  position:static!important;
+  inset:auto!important;
+  flex:0 0 22px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:22px!important;
+  margin:3px 0 0!important;
+  padding:0 2px!important;
+  box-sizing:border-box!important;
+  font-size:8.5px!important;
+  line-height:1.05!important;
+  text-align:center!important;
+  white-space:normal!important;
+}
 </style></head>
 <body><svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
