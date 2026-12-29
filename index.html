@@ -336,6 +336,113 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
 .goal-main{margin-top:16px}
 .goal-hint{pointer-events:none}
 .update-status strong{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+/* Correção de layout mobile: metas em coluna, sem sobreposição. */
+#goals .goal{
+  height:190px;
+  min-height:190px;
+  padding:10px 8px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  overflow:hidden;
+}
+#goals .goal-title{
+  min-height:22px;
+  justify-content:center;
+  gap:5px;
+  font-size:11.5px;
+  white-space:nowrap;
+}
+#goals .goal-title svg{width:20px;height:20px}
+#goals .goal-main{
+  display:flex;
+  flex:1;
+  min-height:0;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  gap:5px;
+  margin-top:7px;
+}
+#goals .meter{width:72px;height:72px}
+#goals .meter:before{inset:9px}
+#goals .meter-val{font-size:16px}
+#goals .goal-detail{
+  width:100%;
+  flex:none;
+  text-align:center;
+  line-height:1.15;
+}
+#goals .goal-detail strong{font-size:12px;letter-spacing:-.2px}
+#goals .goal-detail p{margin:3px 0 2px;font-size:9.5px;line-height:1.15}
+#goals .goal-detail small{display:inline;font-size:9px}
+#goals .goal-detail .left,
+#goals .goal-detail .over{display:inline;font-size:10px;margin-left:3px}
+#goals .goal-hint{
+  position:static;
+  display:block;
+  flex:none;
+  min-height:0;
+  margin:4px 0 0;
+  padding:0;
+  font-size:9px;
+  line-height:1.1;
+  color:#718078;
+  text-align:center;
+}
+#goals .goal{padding-bottom:8px}
+/* O destaque verde permanece, mas com a mesma altura e alinhamento das outras linhas. */
+#availability-panel .projection-details>summary.money-line.projected{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  box-sizing:border-box;
+  min-height:49px;
+  height:49px;
+  padding:6px 11px;
+  border-radius:11px;
+}
+#availability-panel .projection-details>summary.money-line.projected .money-label-group{
+  display:flex!important;
+  flex:1;
+  min-width:0;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:0!important;
+  margin:0;
+}
+#availability-panel .projection-details>summary.money-line.projected .money-label-group>span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+#availability-panel .projection-details>summary.money-line.projected .obligation-value{
+  display:flex;
+  flex:none;
+  min-width:75px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+}
+#availability-panel .projection-details>summary.money-line.projected .obligation-value strong{
+  font-size:13px;
+  line-height:1.15;
+  white-space:nowrap;
+}
+#availability-panel .projection-details>summary.money-line.projected .obligation-chevron{
+  font-size:16px;
+  line-height:10px;
+}
+@media(max-width:480px){
+  #goals .goal{height:190px;min-height:190px}
+  #goals .goal-title{font-size:10.5px}
+  #goals .meter{width:68px;height:68px}
+}
 </style></head>
 <body><svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
