@@ -443,6 +443,110 @@ body.night{--ink:#e8f7ec;--ink2:#c8e8d5;--muted:#b1c7bc;--sage:#b1c7bc;--surface
   #goals .goal-title{font-size:10.5px}
   #goals .meter{width:68px;height:68px}
 }
+
+/* Ajuste final compacto: textos das metas não disputam espaço com a dica. */
+#goals .goal{
+  height:184px!important;
+  min-height:184px!important;
+  padding:9px 7px 7px!important;
+  box-sizing:border-box!important;
+}
+#goals .goal-main{
+  flex:1 1 auto!important;
+  margin-top:6px!important;
+  gap:4px!important;
+}
+#goals .meter{width:66px!important;height:66px!important}
+#goals .meter:before{inset:8px!important}
+#goals .meter-val{font-size:15px!important}
+#goals .goal-detail{width:100%;flex:0 0 auto!important;text-align:center!important}
+#goals .goal-detail strong{display:block;font-size:11.5px!important;line-height:1.2!important}
+#goals .goal-detail p{margin:3px 0 2px!important;font-size:9px!important;line-height:1.15!important}
+#goals .goal-detail .left,
+#goals .goal-detail .over{
+  display:block!important;
+  margin:2px 0 0!important;
+  font-size:9.5px!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+}
+#goals .goal-hint{
+  position:static!important;
+  flex:0 0 auto!important;
+  min-height:0!important;
+  margin:4px 0 0!important;
+  padding:0!important;
+  font-size:8.8px!important;
+  line-height:1.1!important;
+  white-space:normal!important;
+}
+@media(max-width:480px){
+  #goals .goal{height:184px!important;min-height:184px!important}
+  #goals .goal-title{font-size:10px!important}
+}
+/* Linha projetada com a mesma caixa das demais linhas; só o valor ganha destaque. */
+#availability-panel details.projection-details{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  align-self:stretch!important;
+}
+#availability-panel details.projection-details>summary.money-line.projected{
+  display:flex!important;
+  width:100%!important;
+  height:49px!important;
+  min-height:49px!important;
+  max-height:49px!important;
+  box-sizing:border-box!important;
+  padding:6px 11px!important;
+  margin:0!important;
+  border-radius:11px!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+}
+#availability-panel details.projection-details>summary.money-line.projected .money-label-group{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  margin:0!important;
+  padding:0!important;
+}
+#availability-panel details.projection-details>summary.money-line.projected .money-label-group>span{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  white-space:nowrap!important;
+}
+#availability-panel details.projection-details>summary.money-line.projected .obligation-value{
+  display:flex!important;
+  flex:0 0 auto!important;
+  min-width:75px!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:1px!important;
+  margin:0!important;
+  padding:0!important;
+}
+#availability-panel details.projection-details>summary.money-line.projected .obligation-value strong{
+  display:block!important;
+  font-size:16px!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}
+#availability-panel details.projection-details>summary.money-line.projected .obligation-chevron{
+  display:block!important;
+  font-size:14px!important;
+  line-height:9px!important;
+  margin:0!important;
+}
 </style></head>
 <body><svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -10052,7 +10156,7 @@ function renderGoals(){
   let items=goalRows.filter(g.test),spent=-sum(items),p=spent/g.max*100,percent=Math.round(p),over=p>=100;
   let color=i===0?'#cc5145':i===1?'#d5992e':'#078366';if(!over&&i===0)color='#2e9c75';
   let ring='conic-gradient('+color+' '+Math.min(p,100)+'%,var(--track) 0)',delta=spent-g.max;
-  return `<div class="goal" data-goal="${i}" tabindex="0" aria-label="${g.name}; clique para ver o detalhamento"><div class="goal-title">${svgIcon(g.icon,i===1?'#d99a2b':'#00744e')}<span>${g.name}</span></div><div class="goal-main"><div class="meter" style="background:${ring}"><strong class="meter-val">${percent}%</strong></div><div class="goal-detail"><strong>${brPositive(spent)}</strong><p>Meta: ${brPositive(g.max)}</p><small>${over?'Acima em':'Restam'}</small><div class="${over?'over':'left'}">${brPositive(Math.abs(delta))}</div></div></div><div class="goal-hint">Clique para ver detalhes</div></div>`;
+  return `<div class="goal" data-goal="${i}" tabindex="0" aria-label="${g.name}; clique para ver o detalhamento"><div class="goal-title">${svgIcon(g.icon,i===1?'#d99a2b':'#00744e')}<span>${g.name}</span></div><div class="goal-main"><div class="meter" style="background:${ring}"><strong class="meter-val">${percent}%</strong></div><div class="goal-detail"><strong>${brPositive(spent)}</strong><p>Meta: ${brPositive(g.max)}</p><div class="${over?'over':'left'}">${over?'Acima em ':'Restam '}${brPositive(Math.abs(delta))}</div></div></div><div class="goal-hint">Clique para ver detalhes</div></div>`;
  }).join('');
  document.querySelectorAll('[data-goal]').forEach(el=>{
   const g=GOAL_SPECS[+el.dataset.goal],goalItems=goalRows.filter(g.test),spent=-sum(goalItems);
