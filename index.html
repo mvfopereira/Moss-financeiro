@@ -10169,9 +10169,9 @@ init();
         populateCats();
         setupTooltips();
         render(true);
-        const updated=document.querySelector('.update-status strong');
-        if(updated)updated.textContent=result.asOf||'Não informada';
-        showConnectionNote('Dados consultados diretamente na planilha Google. Data da última alteração: '+(result.asOf||'não informada')+'.',false);
+        /* A data/hora do cabeçalho identifica a publicação do painel no GitHub.
+           result.asOf pertence à referência dos dados e não deve sobrescrevê-la. */
+        showConnectionNote('Dados consultados diretamente na planilha Google. Referência dos dados: '+(result.asOf||'não informada')+'.',false);
       })
       .withFailureHandler(function(error){showConnectionNote('Não foi possível consultar a planilha: '+String(error)+'. Mostrando a base incorporada no HTML.',true);})
       .getMossData();
