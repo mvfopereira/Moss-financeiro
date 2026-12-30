@@ -2595,16 +2595,27 @@ let DATA=
   },
   {
     "date": "2027-01-01",
+    "desc": "Salário Mel",
+    "value": 3901.14,
+    "account": "Nubank - Mel",
+    "status": "Recebido",
+    "cat": "Salário",
+    "sub": "Salário Mel",
+    "pay": "Crédito em conta",
+    "recordedAt": "2026-12-30",
+    "notes": "Salário já creditado, mas lançado com competência de janeiro a pedido do usuário para não compor o resultado de dezembro."
+  },
+  {
+    "date": "2027-01-01",
     "desc": "Crédito programado VR Coca",
     "value": 830.03,
     "account": "Alimentação Coca",
-    "status": "Pendente",
+    "status": "Recebido",
     "cat": "Renda Extra",
     "sub": "Bonificação",
     "pay": "Crédito em benefício",
-    "estimated": true,
-    "recordedAt": "2026-12-23",
-    "notes": "Crédito programado do benefício VR Coca para 01/01/2027; ainda não efetuado pela empresa. Exibir como recebimento previsto de benefício, separado do saldo bancário."
+    "recordedAt": "2026-12-30",
+    "notes": "Benefício já creditado, registrado com competência de janeiro a pedido do usuário para não compor o resultado de dezembro. Saldo restrito ao benefício."
   },
   {
     "date": "2026-12-29",
@@ -10037,7 +10048,7 @@ function projectFamilyCashflow(lastMonthKey,purchaseSchedule){
   const year=Math.floor(index/12),month=index%12+1,key=year+'-'+String(month).padStart(2,'0');
   let salary=0,flash=0,vr=0,rent=0,baseline=0,contracts=[];
   if(key!==currentKey){
-   const salaryMarcus=key==='2027-01'?4000:3000,salaryMel=3000; salary=salaryMarcus+salaryMel;
+   const salaryMarcus=key==='2027-01'?4000:3000,salaryMel=key==='2027-01'?3901.14:3000; salary=salaryMarcus+salaryMel;
    const positives=DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&Number(r.value)>0);
    const flashRows=positives.filter(r=>N(r.desc).includes('flash'));
    const vrRows=positives.filter(r=>N(r.desc).includes('vr coca'));
@@ -10054,7 +10065,7 @@ function projectFamilyCashflow(lastMonthKey,purchaseSchedule){
   const contracted=moneySum(contracts),goalContributions=SAVINGS_GOALS.reduce((total,g)=>total+g.contributions.filter(x=>x.date.slice(0,7)===key).reduce((v,x)=>v+Number(x.amount||0),0),0);
   const purchase=Math.round((Number(purchaseSchedule&&purchaseSchedule[key])||0)*100)/100;
   const before=balance,after=Math.round((before-purchase)*100)/100;
-  rows.push({key,label:monthLabelFromKey(key),salary,salaryMarcus:key==='2027-01'?4000:(key===currentKey?0:3000),salaryMel:key===currentKey?0:3000,flash,vr,rent,baseline,contracts,contracted,goalContributions,before,purchase,after,current:key===currentKey,currentBenefits});
+  rows.push({key,label:monthLabelFromKey(key),salary,salaryMarcus:key==='2027-01'?4000:(key===currentKey?0:3000),salaryMel:key===currentKey?0:(key==='2027-01'?3901.14:3000),flash,vr,rent,baseline,contracts,contracted,goalContributions,before,purchase,after,current:key===currentKey,currentBenefits});
   balance=after;
  }
  return rows;
