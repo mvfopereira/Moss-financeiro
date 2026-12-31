@@ -10319,6 +10319,49 @@ const MONTHLY_INCOME_FORECAST=[
 ];
 const FLEXIBLE_FORECAST_EXPENSES=new Set(['habitacao','internet','aluguel rp','energia','agua']);
 const POSTGRAD_FORECAST_NAME='pos graduacao';
+/* Associa parcelas e despesas futuras aos tetos mensais para evitar dupla contagem. */
+function monthlyReferenceKey(r){
+ const desc=N(r.desc),sub=N(r.sub),cat=N(r.cat);
+ if(sub==='supermercado')return 'supermercado';
+ if(cat==='lazer')return 'lazer';
+ if(['compras marcus','compras mel','compras gerais'].includes(sub))return 'compras';
+ if(desc.includes('agua')||sub==='agua')return 'agua';
+ if(desc.includes('energia')||sub==='energia')return 'energia';
+ if(desc.includes('combustivel')||desc.includes('abastecimento')||sub.includes('combustivel'))return 'combustivel';
+ if(desc.includes('habitacao')||sub==='habitacao')return 'habitacao';
+ if(desc.includes('aluguel rp')||sub==='aluguel rp')return 'aluguel rp';
+ if(desc.includes('internet desktop')||sub==='internet desktop')return 'internet desktop';
+ if(desc.includes('pos graduacao')||desc.includes('hotmart pos'))return 'pos graduacao';
+ if(desc.includes('telefone marcus')||sub==='telefone marcus')return 'telefone marcus';
+ if(desc.includes('telefone mel')||sub==='telefone mel')return 'telefone mel';
+ if(desc.includes('academia marcus')||(sub==='academia'&&desc.includes('marcus')))return 'academia marcus';
+ if(desc.includes('academia mel')||(sub==='academia'&&desc.includes('mel')))return 'academia mel';
+ if(desc.includes('meli+')||desc.includes('meli plus'))return 'meli+';
+ if(desc.includes('youtube'))return 'youtube';
+ if(desc.includes('amazon prime'))return 'amazon prime';
+ if(desc.includes('chatgpt'))return 'chatgpt';
+ if(desc.includes('google drive marcus'))return 'google drive marcus';
+ if(desc.includes('google one'))return 'google one mel';
+ if(desc.includes('crunchyroll'))return 'crunchyroll (pix)';
+ if(desc.includes('seguro cartao marcus'))return 'seguro cartao marcus';
+ return '';
+}
+function adjustedMonthlyBudget(contracts){
+ const byKey=new Map(),unmatched=[];
+ for(const r of contracts){
+  const key=monthlyReferenceKey(r),amount=Math.round(Math.abs(Number(r.value)||0)*100);
+  if(key)byKey.set(key,(byKey.get(key)||0)+amount);else unmatched.push(amount);
+ }
+ let adjusted=0;
+ for(const ref of MONTHLY_REFERENCE){
+  const key=N(ref.name),base=key===POSTGRAD_FORECAST_NAME?0:Math.round((Number(ref.amount)||0)*100);
+  adjusted+=Math.max(base,byKey.get(key)||0);
+  byKey.delete(key);
+ }
+ for(const amount of byKey.values())adjusted+=amount;
+ adjusted+=unmatched.reduce((a,b)=>a+b,0);
+ return Math.round(adjusted)/100;
+}
 function isFlexibleForecastExpense(r){
  if(r.forecastOnly===true)return true;
  const desc=N(r.desc),sub=N(r.sub);
@@ -10340,7 +10383,7 @@ function projectFamilyCashflow(lastMonthKey,purchaseSchedule){
  const rows=[];let balance=Math.round((Number(position.projectedFree)||0)*100)/100;
  for(let index=startIndex;index<=lastIndex;index++){
   const year=Math.floor(index/12),month=index%12+1,key=year+'-'+String(month).padStart(2,'0');
-  let salary=0,flash=0,vr=0,rent=0,baseline=0,contracts=[];
+  let salary=0,flash=0,vr=0,rent=0,baseline=0,contracts=[],additionalContracts=0;
   if(key!==currentKey){
    const salaryMarcus=key==='2027-01'?4500:3000,salaryMel=key==='2027-01'?3901.14:3000; salary=salaryMarcus+salaryMel;
    const positives=DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&Number(r.value)>0);
@@ -10352,14 +10395,15 @@ function projectFamilyCashflow(lastMonthKey,purchaseSchedule){
    rent=key<='2027-11'?(rentRows.length?moneySum(rentRows):800):0;
    baseline=monthlyBase;
    contracts=DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&Number(r.value)<0&&N(r.status)==='pendente'&&!isFlexibleForecastExpense(r));
-   const contracted=moneySum(contracts);
+   const contracted=moneySum(contracts),adjustedBudget=adjustedMonthlyBudget(contracts);
+   additionalContracts=Math.max(0,Math.round((adjustedBudget-baseline)*100)/100);
    const goalContributions=SAVINGS_GOALS.reduce((total,g)=>total+g.contributions.filter(x=>x.date.slice(0,7)===key).reduce((v,x)=>v+Number(x.amount||0),0),0);
-   balance=Math.round((balance+salary+flash+vr+rent-baseline-contracted-goalContributions)*100)/100;
+   balance=Math.round((balance+salary+flash+vr+rent-baseline-additionalContracts-goalContributions)*100)/100;
   }
   const contracted=moneySum(contracts),goalContributions=SAVINGS_GOALS.reduce((total,g)=>total+g.contributions.filter(x=>x.date.slice(0,7)===key).reduce((v,x)=>v+Number(x.amount||0),0),0);
   const purchase=Math.round((Number(purchaseSchedule&&purchaseSchedule[key])||0)*100)/100;
   const before=balance,after=Math.round((before-purchase)*100)/100;
-  rows.push({key,label:monthLabelFromKey(key),salary,salaryMarcus:key==='2027-01'?4500:(key===currentKey?0:3000),salaryMel:key===currentKey?0:(key==='2027-01'?3901.14:3000),flash,vr,rent,baseline,contracts,contracted,goalContributions,before,purchase,after,current:key===currentKey,currentBenefits});
+  rows.push({key,label:monthLabelFromKey(key),salary,salaryMarcus:key==='2027-01'?4500:(key===currentKey?0:3000),salaryMel:key===currentKey?0:(key==='2027-01'?3901.14:3000),flash,vr,rent,baseline,contracts,contracted,additionalContracts,goalContributions,before,purchase,after,current:key===currentKey,currentBenefits});
   balance=after;
  }
  return rows;
@@ -10723,7 +10767,7 @@ bindStatementCard('ticket-statement-card','ticket-statement');
   const lastMonth=Object.keys(purchaseSchedule).sort().slice(-1)[0],projection=projectFamilyCashflow(lastMonth,purchaseSchedule);
   const budgetConfig={marcus:{label:'Compras Marcus',limit:800,personalLimit:300,personalSub:'compras marcus',group:'Compras da família'},mel:{label:'Compras Mel',limit:800,personalLimit:500,personalSub:'compras mel',group:'Compras da família'},supermercado:{label:'Supermercado',limit:1600,subCategory:'supermercado'},lazer:{label:'Lazer',limit:500,category:'lazer'},casa:{label:'Casa e manutenção',limit:null},outros:{label:'Outra despesa',limit:null}}[budgetType];
   const categoryRows=Object.keys(purchaseSchedule).sort().map(key=>{
-   const already=DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&Number(r.value)<0&&!r.forecastOnly&&!r.estimated&&(budgetConfig.group?['compras marcus','compras mel'].includes(N(r.sub)):budgetConfig.category?N(r.cat)===budgetConfig.category:budgetConfig.subCategory?N(r.sub)===budgetConfig.subCategory:false)).reduce((t,r)=>t+Math.round(Math.abs(Number(r.value)||0)*100),0)/100;
+   const already=DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&Number(r.value)<0&&!r.forecastOnly&&!r.estimated&&(budgetConfig.group?['compras marcus','compras mel','compras gerais'].includes(N(r.sub)):budgetConfig.category?N(r.cat)===budgetConfig.category:budgetConfig.subCategory?N(r.sub)===budgetConfig.subCategory:false)).reduce((t,r)=>t+Math.round(Math.abs(Number(r.value)||0)*100),0)/100;
    const personalAlready=budgetConfig.personalSub?DATA.filter(r=>r.date&&r.date.slice(0,7)===key&&Number(r.value)<0&&!r.forecastOnly&&!r.estimated&&N(r.sub)===budgetConfig.personalSub).reduce((t,r)=>t+Math.round(Math.abs(Number(r.value)||0)*100),0)/100:0;
    const installment=purchaseSchedule[key],after=already+installment,personalAfter=personalAlready+installment;
    return {key,already,installment,after,personalAlready,personalAfter,fit:budgetConfig.limit===null?null:after<=budgetConfig.limit+0.001,personalFit:budgetConfig.personalLimit===undefined?null:personalAfter<=budgetConfig.personalLimit+0.001};
@@ -10737,7 +10781,7 @@ bindStatementCard('ticket-statement-card','ticket-statement');
    const statusClass=r.after>=0?'positive':'negative';
    const contracts=r.contracts.length?'<details class="month-contracts"><summary><span>Ver compromissos já assumidos</span><strong>'+money(r.contracted)+'</strong></summary><div class="month-contract-list">'+r.contracts.map(x=>'<div class="month-contract-row"><span>'+safe(x.desc)+'</span><strong>'+money(Math.abs(Number(x.value)||0))+'</strong></div>').join('')+'</div></details>':'<div class="month-contracts-empty">Sem outros compromissos parcelados cadastrados.</div>';
    const starting=r.current?'<div class="month-section"><h4>PONTO DE PARTIDA</h4><div class="month-data-row"><span>Posição livre + benefícios disponíveis</span><strong>'+money(r.before)+'</strong></div><small>Benefícios considerados: '+money(r.currentBenefits)+'</small></div>':'<div class="month-section"><h4>ENTRADAS PREVISTAS</h4><div class="month-data-row"><span>Salário Marcus</span><strong>'+money(r.salaryMarcus)+'</strong></div><div class="month-data-row"><span>Salário Mel</span><strong>'+money(r.salaryMel)+'</strong></div><div class="month-data-row"><span>Flash</span><strong>'+money(r.flash)+'</strong></div><div class="month-data-row"><span>VR Coca</span><strong>'+money(r.vr)+'</strong></div><div class="month-data-row"><span>Aluguel Jaboticabal <em>(condicional)</em></span><strong>'+money(r.rent)+'</strong></div><div class="month-income-total"><span>Total de entradas previstas</span><strong>'+money(r.salary+r.flash+r.vr+r.rent)+'</strong></div></div>';
-   const outflow=r.current?'':'<div class="month-section"><h4>SAÍDAS PREVISTAS</h4><div class="month-data-row"><span>Orçamento familiar</span><strong>'+money(r.baseline)+'</strong></div><div class="month-data-row"><span>Compromissos já assumidos</span><strong>'+money(r.contracted)+'</strong></div><div class="month-data-row"><span>Aporte CRQ 2027 planejado</span><strong>'+money(r.goalContributions)+'</strong></div><div class="month-data-row"><span>Parcela desta simulação</span><strong>'+money(r.purchase)+'</strong></div></div>';
+   const outflow=r.current?'':'<div class="month-section"><h4>SAÍDAS PREVISTAS</h4><div class="month-data-row"><span>Orçamento familiar</span><strong>'+money(r.baseline)+'</strong></div><div class="month-data-row"><span>Compromissos fora/acima dos limites mensais</span><strong>'+money(r.additionalContracts)+'</strong></div><div class="month-data-row"><span>Aporte CRQ 2027 planejado</span><strong>'+money(r.goalContributions)+'</strong></div><div class="month-data-row"><span>Parcela desta simulação</span><strong>'+money(r.purchase)+'</strong></div></div>';
    return '<article class="month-card"><header class="month-card-head"><div><span class="month-kicker">'+(r.current?'PONTO DE PARTIDA':'PROJEÇÃO DO MÊS')+'</span><h3>'+r.label+'</h3></div><span class="month-status '+statusClass+'">'+(r.after>=0?'Saldo positivo':'Saldo negativo')+'</span></header><div class="month-balance"><small>'+(r.current?'Posição inicial considerada':'Saldo após todas as movimentações')+'</small><strong class="'+statusClass+'">'+money(r.after)+'</strong></div>'+starting+outflow+(r.current?'':contracts)+'</article>';
   }).join('');
   const verdict=allFit?'Compra comportável no orçamento familiar':failing.length+' mês(es) com saldo familiar projetado negativo';
