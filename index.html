@@ -10326,9 +10326,9 @@ function monthlyReferenceKey(r){
  if(cat==='lazer')return 'lazer';
  if(['compras marcus','compras mel','compras gerais'].includes(sub))return 'compras';
  if(desc.includes('agua')||sub==='agua')return 'agua';
- if(desc.includes('energia')||sub==='energia')return 'energia previsao atual';
- if(desc.includes('combustivel')||desc.includes('abastecimento')||sub.includes('combustivel'))return 'combustivel sem viagem atipica';
- if(desc.includes('habitacao')||sub==='habitacao')return 'habitacao previsao atual';
+ if(desc.includes('energia')||sub==='energia')return 'energia (previsao atual)';
+ if(desc.includes('combustivel')||desc.includes('abastecimento')||sub.includes('combustivel'))return 'combustivel (sem viagem atipica)';
+ if(desc.includes('habitacao')||sub==='habitacao')return 'habitacao (previsao atual)';
  if(desc.includes('aluguel rp')||sub==='aluguel rp')return 'aluguel rp';
  if(desc.includes('internet desktop')||sub==='internet desktop')return 'internet desktop';
  if(desc.includes('pos graduacao')||desc.includes('hotmart pos'))return 'pos graduacao';
