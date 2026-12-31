@@ -10325,7 +10325,7 @@ function monthlyReferenceKey(r){
  const desc=N(r.desc),sub=N(r.sub),cat=N(r.cat);
  if(sub==='supermercado')return 'supermercado';
  if(cat==='lazer')return 'lazer';
- if(['compras marcus','compras mel','compras gerais'].includes(sub))return 'compras';
+ if(['compras marcus','compras mel','compras gerais','compras grandes'].includes(sub))return 'compras';
  if(desc.includes('agua')||sub==='agua')return 'agua';
  if(desc.includes('energia')||sub==='energia')return 'energia (previsao atual)';
  if(desc.includes('combustivel')||desc.includes('abastecimento')||sub.includes('combustivel'))return 'combustivel (sem viagem atipica)';
