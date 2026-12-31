@@ -10290,7 +10290,8 @@ function positionDate(iso){return iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.sli
 const MONTHLY_REFERENCE=[
  {name:'Supermercado',amount:1600,group:'Variáveis'},
  {name:'Lazer',amount:500,group:'Variáveis'},
- {name:'Compras',amount:800,group:'Variáveis'},
+ {name:'Compras Mel',amount:500,group:'Variáveis'},
+ {name:'Compras Marcus',amount:300,group:'Variáveis'},
  {name:'Água',amount:60,group:'Contas fixas'},
  {name:'Energia (previsão atual)',amount:300,group:'Contas fixas'},
  {name:'Combustível (sem viagem atípica)',amount:375,group:'Variáveis'},
@@ -10325,7 +10326,9 @@ function monthlyReferenceKey(r){
  const desc=N(r.desc),sub=N(r.sub),cat=N(r.cat);
  if(sub==='supermercado')return 'supermercado';
  if(cat==='lazer')return 'lazer';
- if(['compras marcus','compras mel','compras gerais','compras grandes'].includes(sub))return 'compras';
+ if(sub==='compras mel')return 'compras mel';
+ if(sub==='compras marcus')return 'compras marcus';
+ if(sub==='compras gerais')return 'compras gerais';
  if(desc.includes('agua')||sub==='agua')return 'agua';
  if(desc.includes('energia')||sub==='energia')return 'energia (previsao atual)';
  if(desc.includes('combustivel')||desc.includes('abastecimento')||sub.includes('combustivel'))return 'combustivel (sem viagem atipica)';
@@ -10410,7 +10413,7 @@ function projectFamilyCashflow(lastMonthKey,purchaseSchedule){
  return rows;
 }
 
-const GOAL_SPECS=[{name:'Supermercado',max:1600,test:r=>N(r.sub)==='supermercado',icon:'ico-bag',active:'#cf5347',light:'#ffd2bd'},{name:'Lazer',max:500,test:r=>N(r.cat)==='lazer',icon:'ico-glass',active:'#d99a2b',light:'#f8e3ae'},{name:'Compras',max:800,test:r=>N(r.cat)==='extras'&&['compras marcus','compras mel'].includes(N(r.sub)),icon:'ico-layers',active:'#08795a',light:'#b2e4c4'}];
+const GOAL_SPECS=[{name:'Supermercado',max:1600,test:r=>N(r.sub)==='supermercado',icon:'ico-bag',active:'#cf5347',light:'#ffd2bd'},{name:'Lazer',max:500,test:r=>N(r.cat)==='lazer',icon:'ico-glass',active:'#d99a2b',light:'#f8e3ae'},{name:'Compras Mel',max:500,test:r=>N(r.sub)==='compras mel',icon:'ico-layers',active:'#08795a',light:'#b2e4c4'},{name:'Compras Marcus',max:300,test:r=>N(r.sub)==='compras marcus',icon:'ico-layers',active:'#08795a',light:'#b2e4c4'}];
 let filtered=[],page=0,dialogPage=0,chartMonths=[],chartSelection=null,graphSvg=null,donutSegments=[];
 const svgIcon=(name,stroke='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#${name}"/></svg>`;
 function openMonthlyReport(){
