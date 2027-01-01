@@ -10366,11 +10366,16 @@ function monthlyObligations(todayISO){
  // Faturas exibidas nos cartões são apenas o saldo da fatura/ciclo atual.
  // Compras de ciclos futuros ficam separadas e entram somente na disponibilidade projetada.
  const nubank=754.86; // valor atual confirmado pelo usuário no aplicativo
- const nubankFuture=amount(DATA.filter(r=>r.value<0&&N(r.status)==='pendente'&&cardOf(r)==='nubank'&&r.date>'2026-12-31'));
- const santanderCurrent=amount(DATA.filter(r=>r.value<0&&N(r.status)==='pendente'&&cardOf(r)==='santander'&&r.date>='2026-12-17'&&r.date<=monthEnd));
- const santanderFuture=amount(DATA.filter(r=>r.value<0&&N(r.status)==='pendente'&&cardOf(r)==='santander'&&r.date>monthEnd));
+ const nubankClose=monthKey+'-'+pad(new Date(year,month-1,0).getDate());
+ const nextMonth=new Date(year,month,1);
+ const nextMonthKey=nextMonth.getFullYear()+'-'+pad(nextMonth.getMonth()+1);
+ const santanderClose=monthKey+'-16';
+ const itauNextClose=nextMonthKey+'-02';
+ const nubankFuture=amount(DATA.filter(r=>r.value<0&&N(r.status)==='pendente'&&cardOf(r)==='nubank'&&r.date>'2026-12-31'&&r.date<=nubankClose));
+ const santanderCurrent=amount(DATA.filter(r=>r.value<0&&N(r.status)==='pendente'&&cardOf(r)==='santander'&&r.date>='2026-12-17'&&r.date<=santanderClose));
+ const santanderFuture=amount(DATA.filter(r=>r.value<0&&N(r.status)==='pendente'&&cardOf(r)==='santander'&&r.date>santanderClose&&r.date<=nextMonthKey+'-16'));
  const itauCurrent=amount(DATA.filter(r=>r.value<0&&N(r.status)==='pendente'&&cardOf(r)==='itau'&&r.date>=itauStart&&r.date<=itauEnd));
- const itauFuture=amount(DATA.filter(r=>r.value<0&&N(r.status)==='pendente'&&cardOf(r)==='itau'&&r.date>itauEnd));
+ const itauFuture=amount(DATA.filter(r=>r.value<0&&N(r.status)==='pendente'&&cardOf(r)==='itau'&&r.date>itauEnd&&r.date<=itauNextClose));
  const santander=Math.round(santanderCurrent*100)/100;
  const itau=Math.round(itauCurrent*100)/100;
  const futureNubank=Math.round(nubankFuture*100)/100;
